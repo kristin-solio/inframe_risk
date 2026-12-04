@@ -4,794 +4,765 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="theme-color" content="#222F3E">
-<title>Construction Insurance Broker for General Contractors · InFrame Risk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1F1F1F">
+<title>Construction Insurance Broker for General Contractors · InFrame</title>
+<meta name="description" content="InFrame is a specialist construction insurance broker for general contractors. We read your contracts against your policies, so your coverage matches the work you actually build.">
+<link rel="preload" href="../assets/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/hero-site-team.jpg" as="image" fetchpriority="high">
 <style>
 /* ============================================================
-   InFrame Risk · brand system
-   Palette, type scale and module styles shared by all three
-   paid search landing page mockups.
+   InFrame · paid landing page
+   Brand: InFrame Style Guidelines (Bright Scout, Nov 2026) via the
+   InFrame Risk Design System 2.0.
+   One family, one weight: Switzer Regular 400. Hierarchy comes from
+   size and colour, never bold. Iron is the primary action. Teal is the
+   focus ring only — it fails 4.5:1 and is never a button or body text.
+   Retired and never used here: navy #222F3E, amber #EFB921.
    ============================================================ */
-:root{
-  --slate-05:#222F3E;
-  --slate-04:#37485A;
-  --slate-03:#526477;
-  --steel:#8394A5;
-  --steel-02:#C9CFE1;
-  --steel-01:#E1E5F0;
-  --slate-01:#F4F6FB;
-  --amber-05:#EFB921;
-  --amber-04:#F5CA52;
-  --amber-03:#FDDC80;
-  --amber-02:#FAE4A9;
-  --amber-01:#FFF3D2;
-  --white:#FFFFFF;
-
-  /* Brand book type scale. Five roles, nothing else:
-     Headline Semibold 64 · Subline Semibold 36 · Body Regular 16
-     · Button Bold 16 · Legal Regular 12.
-     The 64 and 36 anchors are desktop; they scale down with clamp().
-     Body, Button and Legal are fixed, so nothing on the page is ever
-     set at a size the brand book does not name. */
-  --t-headline:clamp(2.5rem,1.6rem + 3.85vw,4rem);        /* 40 -> 64 */
-  --t-subline:clamp(1.75rem,1.36rem + 1.66vw,2.25rem);    /* 28 -> 36 */
-  --t-body:1rem;                                          /* 16 */
-  --t-button:1rem;                                        /* 16 */
-  --t-legal:.75rem;                                       /* 12 */
-
-  --gutter:clamp(1.25rem,5vw,3.5rem);
-  --band:clamp(3.5rem,8vw,7rem);
-  --maxw:1160px;
+@font-face{
+  font-family:"Switzer";
+  src:url("../assets/Switzer-Regular.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
 }
-
+:root{
+  /* brand */
+  --iron:#8C3014;--iron-700:#6E2510;--iron-900:#4A190B;
+  --teal:#698893;
+  --beige:#F7F6F4;--beige-200:#EDEBE7;--beige-300:#E3E0DA;
+  /* neutral */
+  --black:#1F1F1F;--white:#FFFFFF;
+  --grey-100:#DCDCDC;--grey-200:#D9D9D9;--grey-400:#838383;--grey-600:#606060;
+  --border-inverse:#3A3A3A;
+  /* semantic */
+  --text-primary:var(--black);--text-secondary:var(--grey-600);
+  --text-inverse:var(--white);--text-on-inverse:rgba(255,255,255,.86);
+  /* type — Switzer only, weight 400 only */
+  --font:"Switzer",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --t-h1:clamp(2.5rem,1.9rem + 2.9vw,4.25rem);
+  --t-h2:clamp(2.125rem,1.7rem + 1.9vw,3.25rem);
+  --t-h3:clamp(1.375rem,1.3rem + .4vw,1.5rem);
+  --t-lead:1.125rem;
+  --t-body:1rem;
+  --t-small:.875rem;
+  --t-label:.75rem;
+  --track-display:-.035em;--track-heading:-.02em;--track-label:.12em;
+  /* geometry — squared and architectural */
+  --r-control:2px;--r-card:4px;
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --maxw:1280px;
+  --band:clamp(4.5rem,9vw,7rem);
+  /* motion */
+  --ease:cubic-bezier(.2,0,0,1);--dur-fast:120ms;--dur-slow:600ms;
+}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
-  margin:0;
-  background:var(--slate-01);
-  color:var(--slate-05);
-  font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-size:var(--t-body);
-  font-weight:400;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--white);color:var(--text-primary);
+  font-family:var(--font);font-size:var(--t-body);font-weight:400;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
-img{max-width:100%;display:block}
+img,svg{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+::selection{background:#F1E3DE;color:var(--iron-900)}
 
-/* ---------- shared layout ---------- */
+/* ---------- layout ---------- */
 .shell{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
 .band{padding-block:var(--band)}
-.band--light{background:var(--slate-01);color:var(--slate-05)}
-.band--white{background:var(--white);color:var(--slate-05)}
-.band--dark{background:var(--slate-05);color:var(--white)}
-.band--steel{background:var(--steel-02);color:var(--slate-05)}
-.band--amber{background:var(--amber-02);color:var(--slate-05)}
-.band--tight{padding-block:clamp(2rem,4vw,3rem)}
+.band--white{background:var(--white)}
+.band--beige{background:var(--beige)}
+.band--black{background:var(--black);color:var(--text-inverse)}
+.band--iron{background:var(--iron);color:var(--text-inverse)}
 
 /* ---------- type ---------- */
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;margin:0}
-h1{font-size:var(--t-headline);line-height:1.06}
-h2{font-size:var(--t-subline);line-height:1.15}
-h3{font-size:var(--t-body);line-height:1.35;letter-spacing:0}
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+h1{font-size:var(--t-h1);line-height:1.03;letter-spacing:var(--track-display)}
+h2{font-size:var(--t-h2);line-height:1.04;letter-spacing:var(--track-display)}
+h3{font-size:var(--t-h3);line-height:1.15;letter-spacing:var(--track-heading)}
 p{margin:0}
+.lead{font-size:var(--t-lead);line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.band--black .lead,.band--iron .lead{color:var(--text-on-inverse)}
+.small{font-size:var(--t-small);line-height:1.55;color:var(--text-secondary)}
+.band--black .small,.band--iron .small{color:var(--grey-200)}
+.measure{max-width:62ch}
 .eyebrow{
-  font-size:var(--t-legal);font-weight:600;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--slate-03);margin:0 0 1.25rem;
+  display:flex;align-items:center;gap:.5rem;
+  font-size:var(--t-label);line-height:1;letter-spacing:var(--track-label);
+  text-transform:uppercase;color:var(--iron);margin:0 0 1.25rem;
 }
-.band--dark .eyebrow{color:var(--amber-05)}
-.lede{font-size:var(--t-body);line-height:1.6;font-weight:400}
-.copy{font-size:var(--t-body);line-height:1.65}
-.small{font-size:var(--t-legal);line-height:1.6}
-.legal{font-size:var(--t-legal);line-height:1.6}
-.measure{max-width:26ch}
-.measure-l{max-width:34ch}
-.measure-p{max-width:64ch}
+.eyebrow::before{content:"";width:6px;height:6px;background:currentColor;flex:0 0 auto}
+.band--black .eyebrow{color:var(--teal)}
+.band--iron .eyebrow,.hero .eyebrow{color:var(--beige)}
 
-/* ---------- accent rule ---------- */
-.rule-amber{display:block;width:34px;height:3px;background:var(--amber-05);border:0;margin:0 0 1.125rem}
-
-/* ---------- button ---------- */
+/* ---------- buttons ---------- */
 .btn{
-  display:inline-block;
-  background:var(--amber-05);
-  color:var(--slate-05);
-  font-family:inherit;font-size:var(--t-button);font-weight:700;line-height:1.2;
-  letter-spacing:.005em;
-  padding:1.0625rem 2rem;
-  border:0;border-radius:2px;
-  text-decoration:none;cursor:pointer;
-  transition:background .15s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font:inherit;font-size:var(--t-body);line-height:1.2;
+  padding:1rem 1.625rem;border:1px solid transparent;border-radius:var(--r-control);
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
 }
-.btn:hover{background:var(--amber-04)}
-.btn:active{background:var(--amber-03)}
-
-/* ---------- focus ---------- */
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
-summary:focus-visible,textarea:focus-visible{
-  outline:3px solid var(--amber-05);
-  outline-offset:3px;
-}
-.band--dark a:focus-visible,.band--dark button:focus-visible,
-.band--dark summary:focus-visible,.hero a:focus-visible{
-  outline-color:var(--amber-05);
-}
+.btn svg{width:1em;height:1em;flex:0 0 auto;transition:transform var(--dur-fast) var(--ease)}
+.btn--primary{background:var(--iron);border-color:var(--iron);color:var(--white)}
+.btn--primary:hover{background:var(--iron-700);border-color:var(--iron-700)}
+.btn--primary:active{background:var(--iron-900);border-color:var(--iron-900)}
+.btn--primary:hover svg.arrow{transform:translateX(2px)}
+.btn--outline{background:transparent;border-color:var(--black);color:var(--black)}
+.btn--outline:hover{background:var(--beige-200)}
+.btn--on-dark{background:transparent;border-color:rgba(255,255,255,.5);color:var(--white)}
+.btn--on-dark:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn--light{background:var(--white);border-color:var(--white);color:var(--black)}
+.btn--light:hover{background:var(--beige-200);border-color:var(--beige-200)}
+.btn--sm{padding:.625rem 1.125rem;font-size:var(--t-small)}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.ctas--center{justify-content:center}
 
 /* ---------- skip link ---------- */
 .skip{
-  position:absolute;left:-9999px;top:0;z-index:200;
-  background:var(--amber-05);color:var(--slate-05);
-  font-weight:700;font-size:var(--t-legal);padding:.75rem 1.25rem;
+  position:absolute;left:-9999px;top:0;z-index:300;
+  background:var(--iron);color:var(--white);
+  font-size:var(--t-small);padding:.75rem 1.25rem;
 }
 .skip:focus{left:0}
 
-/* ---------- masthead ---------- */
-.masthead{background:var(--slate-05);padding-block:1.5rem}
-.masthead .shell{display:flex;align-items:center}
-.masthead .logo-link{display:inline-flex;line-height:0}
-.masthead img{height:clamp(26px,2.4vw,34px);width:auto;display:block}
+/* ---------- header ---------- */
+.masthead{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--grey-100);
+}
+.masthead .shell{
+  min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.masthead__logo{display:inline-flex;line-height:0}
+.masthead__logo img{height:24px;width:auto}
+.masthead__right{display:flex;align-items:center;gap:1.25rem}
+.masthead__call{
+  display:inline-flex;align-items:center;gap:.5rem;
+  color:var(--text-primary);text-decoration:none;font-size:.9375rem;white-space:nowrap;
+}
+.masthead__call svg{width:16px;height:16px;color:var(--iron)}
+.masthead__call:hover{color:var(--iron)}
+@media (max-width:620px){.masthead__call span{display:none}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;background:var(--slate-05);color:var(--white);overflow:hidden}
-.hero__img{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:62% center;
-}
-.hero__scrim{
-  position:absolute;inset:0;
-  background:linear-gradient(
-    100deg,
-    rgba(34,47,62,.94) 0%,
-    rgba(34,47,62,.91) 38%,
-    rgba(34,47,62,.8) 58%,
-    rgba(34,47,62,.52) 78%,
-    rgba(34,47,62,.4) 100%);
-}
-@media (max-width:1024px){
-  /* the text block takes more of the width here, so fade down the page
-     instead of across it and let the artwork breathe below the button */
-  .hero__scrim{
-    background:linear-gradient(
-      168deg,
-      rgba(34,47,62,.94) 0%,
-      rgba(34,47,62,.92) 58%,
-      rgba(34,47,62,.86) 74%,
-      rgba(34,47,62,.55) 92%,
-      rgba(34,47,62,.48) 100%);
-  }
-}
-@media (max-width:700px){
-  /* text spans the full width on a phone, so the scrim has to as well.
-     Crop to the darker city blocks rather than the bright crane, which
-     lets the overlay stay lighter and keeps the drawing readable. */
-  .hero__scrim{background:rgba(34,47,62,.82)}
-  .hero__img{object-position:34% center}
-}
-/* The hero now carries the form, so it keeps less air above and below:
-   on a laptop the whole card lands above the fold. */
-.hero__inner{position:relative;padding-block:clamp(2.5rem,5vw,4rem)}
-.hero h1{max-width:24ch}
-.hero .hl{color:var(--amber-05)}
-.hero .lede{color:var(--white);max-width:56ch;margin-top:1.5rem}
-.hero .hero-eyebrow{color:var(--amber-05);margin-bottom:1rem}
-.hero .btn{margin-top:2.5rem}
-/* The hero CTA pair sits on the dark hero ground: the yellow primary first,
-   the approved Slate 03 secondary beside it carrying the phone number, and
-   one quiet line underneath pointing at the phone option. */
-.hero .cta-note{color:var(--steel-02);margin-top:.875rem;font-size:var(--t-legal);line-height:1.5}
-.hero__ctas{display:flex;flex-wrap:wrap;gap:.875rem}
-.hero__ctas .btn{margin-top:0}
-.hero .licensing{color:var(--steel-02);margin-top:1.5rem;font-size:var(--t-legal);max-width:64ch}
-.trustline{color:var(--steel-02);margin-top:1.5rem;font-size:var(--t-legal);max-width:64ch}
-
-/* ---------- qualification strip ---------- */
-.qualstrip{background:var(--amber-02);color:var(--slate-05);padding-block:clamp(1.75rem,4vw,2.5rem)}
-.qualstrip .eyebrow{margin-bottom:.875rem}
-.trades{
-  display:flex;flex-wrap:wrap;
-  gap:.5rem clamp(1rem,2.4vw,2rem);
-  font-size:var(--t-legal);
-  font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  line-height:1.5;
-}
-.trades li{list-style:none}
-.trades ul{display:contents}
-.trade-list{margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 0}
-.trade-list li{display:flex;align-items:center}
-.trade-list li::after{
-  content:"\00b7";color:var(--slate-03);font-weight:400;
-  margin:0 clamp(.6rem,1.6vw,1.15rem);
-}
-.trade-list li:last-child::after{content:none}
-
-/* ---------- tension ---------- */
-.tension h2{max-width:24ch}
-.tension .copy{max-width:62ch;margin-top:1.75rem}
-.tension .copy + .copy{margin-top:1.25rem}
-
-/* ---------- question tiles ---------- */
-.tiles{
-  display:grid;gap:clamp(1rem,2vw,1.5rem);
-  grid-template-columns:1fr;
-  margin-top:clamp(2rem,4vw,3rem);
-}
-@media (min-width:660px){ .tiles{grid-template-columns:1fr 1fr} }
-.tile{
-  background:var(--white);
-  border:1px solid var(--steel-01);
-  border-radius:2px;
-  padding:clamp(1.5rem,2.4vw,2rem);
-}
-.tile h3{margin-bottom:.75rem}
-.tile p{font-size:var(--t-body);line-height:1.6;color:var(--slate-04)}
-
-/* ---------- dark outcomes grid ---------- */
-.outcomes{
-  display:grid;gap:clamp(2rem,3.4vw,2.75rem) clamp(2rem,4vw,3.5rem);
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  margin-top:clamp(2.5rem,5vw,3.5rem);
-}
-.outcome h3{margin-bottom:.625rem}
-.outcome p{font-size:var(--t-body);line-height:1.6;color:var(--steel-02)}
-.band--dark h2{max-width:28ch}
-.band--dark .intro{color:var(--steel-02);max-width:60ch;margin-top:1.5rem;font-size:var(--t-body)}
-
-/* ---------- how it works ---------- */
-.steps{
-  display:grid;gap:clamp(2rem,3vw,2.5rem);
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  margin-top:clamp(2.5rem,5vw,3.5rem);
-}
-.step{border-top:2px solid var(--steel-02);padding-top:1.25rem}
-.step .n{
-  display:block;margin-bottom:.875rem;
-  font-size:var(--t-legal);font-weight:600;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--slate-03);
-}
-.step .n b{
-  display:block;font-size:var(--t-subline);line-height:1;
-  letter-spacing:-.02em;color:var(--steel-02);font-weight:600;margin-top:.25rem;
-}
-.step p{font-size:var(--t-body);line-height:1.6;color:var(--slate-04)}
-.step p b{color:var(--slate-05);font-weight:700}
-.turnaround{margin-top:clamp(2rem,3.5vw,2.75rem);color:var(--slate-04);font-size:var(--t-body)}
-
-/* ---------- case study ---------- */
-.casestudy blockquote{margin:0}
-.casestudy blockquote p{
-  font-size:var(--t-subline);line-height:1.2;font-weight:600;letter-spacing:-.02em;
-}
-.casestudy cite{
-  display:block;margin-top:1.5rem;font-style:normal;
-  font-size:var(--t-legal);font-weight:600;letter-spacing:.06em;color:var(--slate-04);
-}
-.casestudy .copy{max-width:56ch;color:var(--slate-04)}
-.case-grid{
-  display:grid;gap:clamp(2rem,4vw,3.5rem);
-  grid-template-columns:1fr;
-  align-items:start;margin-top:clamp(2rem,4vw,2.75rem);
-}
-@media (min-width:820px){ .case-grid{grid-template-columns:1.1fr .9fr} }
-
-/* ---------- stat band ---------- */
-.stats{
-  display:grid;gap:clamp(2rem,3.5vw,3rem);
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-}
-.stat b{
-  display:block;font-size:var(--t-subline);line-height:1.05;
-  letter-spacing:-.02em;font-weight:600;color:var(--amber-05);margin-bottom:.625rem;
-}
-.stat--word b{font-size:var(--t-subline)}
-.stat span{display:block;font-size:var(--t-body);line-height:1.5;color:var(--steel-02)}
-
-/* ---------- FAQ ---------- */
-.faq{margin-top:clamp(2rem,4vw,3rem);max-width:78ch}
-.faq details{border-top:1px solid var(--steel-02)}
-.faq details:last-of-type{border-bottom:1px solid var(--steel-02)}
-.faq summary{
-  list-style:none;cursor:pointer;
-  padding:1.375rem 3rem 1.375rem 0;
+.hero{position:relative;background:var(--black);color:var(--white);overflow:hidden}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero__scrim{position:absolute;inset:0;background:rgba(31,31,31,.66)}
+.hero__inner{
   position:relative;
-  font-size:var(--t-body);font-weight:600;line-height:1.4;letter-spacing:0;
+  padding-block:clamp(3rem,6vw,5.5rem) clamp(6rem,10vw,9rem);
+  display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,3rem);align-items:start;
 }
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{
-  content:"";position:absolute;right:.5rem;top:50%;
-  width:12px;height:12px;margin-top:-8px;
-  border-right:2px solid var(--slate-03);border-bottom:2px solid var(--slate-03);
-  transform:rotate(45deg);transition:transform .18s ease;
-}
-.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
-.faq summary:hover{color:var(--slate-03)}
-.faq .a{padding:0 3rem 1.625rem 0;font-size:var(--t-body);line-height:1.65;color:var(--slate-04);max-width:70ch}
-
-/* ---------- form ---------- */
-.cta-grid{
-  display:grid;gap:clamp(2.5rem,5vw,4.5rem);
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  align-items:start;
-}
-.cta-copy h2{max-width:18ch}
-.cta-copy .copy{margin-top:1.5rem;color:var(--steel-02);max-width:40ch}
-.formwrap{background:var(--slate-01);border-radius:2px;padding:clamp(1.5rem,3vw,2.25rem)}
-.fillout-embed{width:100%;min-height:500px}
-.field{margin-bottom:1rem}
-.field label{
-  display:block;margin-bottom:.4375rem;
-  font-size:var(--t-legal);font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--slate-03);
-}
-.field label .req{color:var(--slate-05)}
-.field input,.field select{
-  width:100%;font-family:inherit;font-size:var(--t-body);font-weight:400;
-  color:var(--slate-05);background:var(--slate-01);
-  border:1px solid var(--steel-02);border-radius:2px;
-  padding:.8125rem .875rem;line-height:1.4;
-}
-.field select{
-  appearance:none;-webkit-appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--slate-03) 50%),linear-gradient(135deg,var(--slate-03) 50%,transparent 50%);
-  background-position:calc(100% - 19px) calc(50% + 2px),calc(100% - 13px) calc(50% + 2px);
-  background-size:6px 6px,6px 6px;background-repeat:no-repeat;
-  padding-right:2.5rem;
-}
-.field input:hover,.field select:hover{border-color:var(--steel)}
-.form .btn{width:100%;margin-top:.75rem}
-.upload{
-  border:1px dashed var(--steel);background:var(--slate-01);border-radius:2px;
-  padding:1.125rem .875rem;color:var(--slate-03);font-size:var(--t-legal);
-  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
-}
-
-/* ---------- footer ---------- */
-.foot{background:var(--slate-05);color:var(--steel-02);padding-block:clamp(2.5rem,5vw,3.5rem)}
-.foot .logo-link{display:inline-flex;line-height:0}
-.foot img{height:24px;width:auto;display:block}
-.foot p{font-size:var(--t-legal);line-height:1.9}
-.foot a{color:var(--steel-02)}
-.foot .sep{color:var(--steel);padding:0 .35rem}
-.foot__top{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:1.25rem;margin-bottom:1.5rem;
-}
-.foot__nav{display:flex;flex-wrap:wrap;gap:1.5rem 2rem;font-size:var(--t-legal)}
-.foot__nav a{text-decoration:none;border-bottom:1px solid transparent}
-.foot__nav a:hover{border-bottom-color:var(--steel-02)}
-.foot__id{margin-bottom:1.75rem}
-.foot__legal{color:var(--steel-02);max-width:none}
-.foot__legal p + p{margin-top:.9rem}
-.foot__copy{margin-top:1.75rem;color:var(--steel-02)}
-
-/* ---------- dotted band + icon tiles (matches the live homepage) ---------- */
-.band--dots{
-  background-color:var(--steel-01);
-  color:var(--slate-05);
-  background-image:radial-gradient(circle,rgba(82,100,119,.30) 1px,transparent 1px);
-  background-size:22px 22px;
-  background-position:0 0;
-}
-.band--dots .tile{
-  background:var(--steel-01);
-  border-color:var(--steel-02);
-}
-.tile-head{display:flex;align-items:center;gap:.875rem;margin-bottom:.875rem}
-.tile-head h3{margin:0}
-.tiles--bare{margin-top:0}
-.tile-icon{
-  display:flex;align-items:center;justify-content:center;
-  width:44px;height:44px;border-radius:2px;
-  background:var(--amber-05);color:var(--slate-05);
-  flex:0 0 auto;
-}
-.tile-icon svg{width:22px;height:22px;display:block}
-
-/* ---------- national licensing band ---------- */
-.licensing-band h2{max-width:42ch;margin-bottom:1.75rem}
-.licensing-band .npn{font-size:var(--t-body);color:var(--white)}
-.license-toggle{
-  background:none;border:0;padding:0;cursor:pointer;font:inherit;
-  color:var(--amber-05);display:inline-flex;align-items:center;gap:.35rem;
-}
-.license-toggle__label{text-decoration:underline;text-underline-offset:3px}
-.license-toggle__chevron{width:15px;height:15px;transition:transform .2s ease}
-.license-toggle[aria-expanded="true"] .license-toggle__chevron{transform:rotate(180deg)}
-.license-toggle:hover{color:var(--amber-04)}
-
-.license-panel{margin-top:clamp(1.75rem,3vw,2.5rem);max-width:78ch}
-.license-panel__hint{
-  font-size:var(--t-legal);letter-spacing:.06em;text-transform:uppercase;
-  color:var(--steel);margin-bottom:1rem;
-}
-.license-list{
-  list-style:none;margin:0;padding:0;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:0 clamp(1.5rem,3vw,3rem);
-}
-.license-row{
-  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
-  padding:.5rem 0;border-bottom:1px solid var(--slate-04);
-}
-.license-row__state{font-size:var(--t-body);color:var(--steel-02)}
-.license-row__number{
-  background:none;border:0;padding:0;cursor:pointer;font:inherit;
-  font-weight:600;color:var(--amber-05);position:relative;white-space:nowrap;
-}
-.license-row__number:hover{color:var(--amber-03)}
-.license-row__copied{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;
-  background:var(--slate-05);color:var(--steel-02);opacity:0;pointer-events:none;
-}
-.license-row__number.is-copied .license-row__copied{opacity:1}
-
-.licensed-map{margin-top:clamp(2.5rem,6vw,4.5rem)}
-.licensed-map img{width:100%;max-width:1017px;height:auto;display:block;margin-inline:auto}
-
-/* ---------- repeated CTA pair ---------- */
-.cta-pair{margin-top:clamp(2rem,4vw,2.75rem)}
-.cta-pair .row{display:flex;flex-wrap:wrap;gap:.875rem}
-.cta-pair .btn{margin:0}
-/* The brand book rules out outlined buttons, so the secondary is a solid
-   approved pairing instead: Slate 05 on light ground, Slate 03 on dark. */
-.btn--secondary{background:var(--slate-05);color:var(--white)}
-.btn--secondary:hover{background:var(--slate-04)}
-.band--dark .btn--secondary,.hero .btn--secondary{background:var(--slate-03)}
-.band--dark .btn--secondary:hover,.hero .btn--secondary:hover{background:var(--slate-04)}
-.cta-phone{
-  margin-top:1rem;font-size:var(--t-body);color:var(--slate-04);
-}
-.cta-phone a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.band--dark .cta-phone,.hero .cta-phone{color:var(--steel-02)}
-.band--steel .cta-phone{color:var(--slate-04)}
-
-/* ---------- hero form, two columns ---------- */
-/* One column on a phone, in source order: headline and subhead, then the
-   form, then the call button and the licensing line. Two columns from
-   1000px, with the form spanning both rows of the left column. */
-.hero__grid{
-  display:grid;grid-template-columns:1fr;
-  gap:clamp(1.75rem,4vw,2.5rem);align-items:start;
-}
-.hero__head,.hero__form,.hero__tail{min-width:0}
 @media (min-width:1000px){
-  .hero__grid{
-    grid-template-columns:1.2fr .8fr;
+  .hero__inner{
+    grid-template-columns:1.1fr .9fr;
     grid-template-areas:"head form" "tail form";
-    column-gap:clamp(2rem,3.5vw,3.25rem);row-gap:1.75rem;
+    column-gap:clamp(3rem,5vw,4.5rem);row-gap:1.75rem;
   }
   .hero__head{grid-area:head}
   .hero__form{grid-area:form;align-self:start}
   .hero__tail{grid-area:tail}
 }
-.hero__tail .btn{margin-top:0}
-.hero__tail .licensing{margin-top:1.25rem}
-
-/* The one form embed on the page. It carries id="request", so every
-   existing #request link lands here instead of at the bottom. The card
-   keeps the light panel treatment the old bottom section used. Nothing
-   constrains its height, so Fillout's dynamic resize can grow it for
-   step two without clipping or overlapping anything. */
-.hero__form{scroll-margin-top:clamp(1rem,4vw,1.75rem)}
-/* A quiet panel beside the headline, not a second hero. The title takes
-   the Body Semibold role the tiles use rather than the Subline, the note
-   takes Legal, and the card keeps to a narrow measure, so the form reads
-   as one quick step instead of filling the screen. */
-.formcard{padding:clamp(1.125rem,1.8vw,1.5rem)}
-.formcard__title{
-  color:var(--slate-05);
-  font-size:var(--t-body);line-height:1.35;letter-spacing:0;
+/* On a phone the form sits between the subhead and the call button, so the
+   first thing below the pitch is the thing we want them to do. */
+.hero__tail{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.hero__head{display:flex;flex-direction:column;gap:1.5rem;min-width:0}
+.hero h1{max-width:19ch}
+.hero .lead{color:var(--text-on-inverse);max-width:56ch}
+.hero__trust{
+  display:flex;align-items:center;gap:.625rem;
+  font-size:var(--t-small);color:var(--grey-200);
 }
-.formcard__note{margin-top:.25rem;font-size:var(--t-legal);line-height:1.5;color:var(--slate-03)}
-.formcard .fillout-embed{min-height:300px;margin-top:.75rem}
-@media (min-width:1000px){
-  .formcard{max-width:396px;margin-left:auto}
+.hero__trust svg{width:18px;height:18px;color:var(--beige);flex:0 0 auto}
+.hero__shape{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(28px,4vw,54px);fill:var(--beige)}
+
+/* ---------- hero form card ---------- */
+.formcard{
+  background:var(--white);color:var(--text-primary);
+  border-radius:var(--r-card);padding:clamp(1.25rem,2vw,1.5rem);
+  scroll-margin-top:88px;
 }
+@media (min-width:1000px){.formcard{max-width:420px;margin-left:auto}}
+.formcard__title{font-size:1.25rem;line-height:1.2;letter-spacing:var(--track-heading)}
+.formcard__note{margin-top:.375rem;font-size:var(--t-small);color:var(--text-secondary)}
+.fillout-embed{width:100%;min-height:300px;margin-top:.875rem}
 
-/* ---------- closing CTA band ---------- */
-.closing .copy{margin-top:1.25rem;color:var(--steel-02);max-width:52ch}
-.closing .cta-pair{margin-top:clamp(1.75rem,3.5vw,2.25rem)}
-.closing .trustline{margin-top:1.5rem}
-
-/* ---------- masthead call link ---------- */
-.masthead__call{
-  margin-left:auto;color:var(--white);text-decoration:none;
-  font-size:var(--t-button);font-weight:700;line-height:1.2;white-space:nowrap;
+/* ---------- qualification strip ---------- */
+.handle{padding-block:clamp(2.5rem,5vw,3.5rem)}
+.handle__grid{display:grid;gap:1.5rem clamp(1.5rem,4vw,3rem);grid-template-columns:1fr}
+@media (min-width:860px){.handle__grid{grid-template-columns:16rem 1fr}}
+.handle h2{font-size:var(--t-h3);letter-spacing:var(--track-heading);line-height:1.2}
+.handle__list{
+  list-style:none;margin:0;padding:0;
+  display:grid;gap:0 2rem;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));
 }
-.masthead__call:hover{color:var(--amber-05)}
-
-/* ---------- sticky mobile action bar ---------- */
-/* Phones only. It starts hidden because the hero form is on screen at
-   load, and stays hidden whenever the form is in view, so it never
-   covers the thing it points at. */
-.mobilebar{display:none}
-@media (max-width:767px){
-  .mobilebar{
-    display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
-    position:fixed;left:0;right:0;bottom:0;z-index:150;
-    padding:.625rem clamp(.75rem,4vw,1rem);
-    background:var(--slate-05);border-top:1px solid var(--slate-04);
-    transition:transform .2s ease,visibility .2s ease;
-  }
-  /* At least 48px tall, and laid out as a flex row so the phone icon sits
-     beside the label and both buttons centre their text. */
-  .mobilebar .btn{margin:0;padding:.9375rem 1rem;min-height:48px;
-    display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:center}
-  .mobilebar__icon{width:1.0625rem;height:1.0625rem;flex:0 0 auto;fill:currentColor}
-  /* the bar's own ground is Slate 05, so the secondary takes the
-     approved Slate 03 pairing the dark bands use */
-  .mobilebar .btn--secondary{background:var(--slate-03);color:var(--white)}
-  .mobilebar .btn--secondary:hover{background:var(--slate-04)}
-  .mobilebar.is-hidden{transform:translateY(115%);visibility:hidden}
-  /* room for the bar at the end of the page. It goes on the footer so
-     the dark ground runs all the way down behind the bar. */
-  .foot{padding-bottom:8rem}
+.handle__list li{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.875rem 0;border-top:1px solid var(--beige-300);font-size:1.0625rem;
 }
+.handle__list svg{width:20px;height:20px;color:var(--iron);flex:0 0 auto}
 
+/* ---------- client results / case studies ---------- */
+.proof__head{
+  display:grid;gap:1.5rem clamp(2rem,5vw,5rem);grid-template-columns:1fr;
+  align-items:end;margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+@media (min-width:900px){.proof__head{grid-template-columns:1.1fr .9fr}}
+.cases{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:760px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{
+  background:var(--white);border:1px solid var(--grey-100);border-radius:var(--r-card);
+  padding:1.5rem;display:flex;flex-direction:column;gap:1rem;
+}
+.case__tag{
+  display:inline-flex;align-self:flex-start;align-items:center;
+  font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:var(--iron);border:1px solid var(--beige-300);
+  padding:.3125rem .5rem;border-radius:var(--r-control);
+}
+.case__who{font-size:var(--t-small);color:var(--text-secondary)}
+.case h3{margin-top:-.25rem}
+.case__stat{
+  border-top:1px solid var(--beige-300);padding-top:1rem;margin-top:auto;
+  display:flex;flex-direction:column;gap:.25rem;
+}
+.case__num{
+  font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--iron);
+  font-variant-numeric:tabular-nums;
+}
+.case__cap{font-size:var(--t-small);color:var(--text-secondary);line-height:1.45}
+.case__link{
+  font-size:var(--t-small);color:var(--iron);text-decoration:underline;text-underline-offset:4px;
+  display:inline-flex;align-items:center;gap:.375rem;
+}
+.case__link:hover{color:var(--iron-700)}
+.case__link svg{width:14px;height:14px}
+.proof__quote{
+  margin-top:clamp(2rem,4vw,3rem);padding-left:1.25rem;border-left:2px solid var(--iron);
+  display:flex;flex-direction:column;gap:.75rem;max-width:56ch;
+}
+.proof__quote p{font-size:1.375rem;line-height:1.3;letter-spacing:var(--track-heading)}
+.proof__quote cite{font-style:normal;font-size:var(--t-small);color:var(--text-secondary)}
+
+/* ---------- question cards ---------- */
+.qgrid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:620px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.qgrid{grid-template-columns:repeat(4,1fr)}}
+.qcard{
+  background:var(--white);border:1px solid var(--grey-100);
+  border-radius:var(--r-card);padding:1.75rem;
+  display:flex;flex-direction:column;gap:.875rem;min-height:14rem;
+}
+.qcard__n{font-size:var(--t-small);color:var(--iron);font-variant-numeric:tabular-nums}
+.qcard p{margin-top:auto;font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+
+/* ---------- what changes (dark) ---------- */
+.changes{display:grid;gap:0 clamp(2rem,4vw,3rem);grid-template-columns:1fr}
+@media (min-width:720px){.changes{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.changes{grid-template-columns:repeat(3,1fr)}}
+.change{
+  display:flex;flex-direction:column;gap:.75rem;
+  padding:1.75rem 0 2.25rem;border-top:1px solid var(--border-inverse);
+}
+.change h3{font-size:1.3125rem}
+.change p{font-size:.9375rem;line-height:1.6;color:var(--grey-200)}
+
+/* ---------- three steps ---------- */
+.steps__head{
+  display:grid;gap:2rem clamp(2rem,5vw,5rem);grid-template-columns:1fr;
+  align-items:center;margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+@media (min-width:900px){.steps__head{grid-template-columns:1.1fr .9fr}}
+.steps__head img{width:100%;max-width:26rem;justify-self:end}
+.steps{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{
+  background:var(--white);border:1px solid var(--beige-300);border-radius:var(--r-card);
+  padding:1.75rem;display:flex;flex-direction:column;gap:1rem;
+}
+.step__n{
+  display:flex;align-items:baseline;gap:.5rem;color:var(--iron);
+}
+.step__n b{font-size:3rem;line-height:1;letter-spacing:-.04em;font-weight:400;font-variant-numeric:tabular-nums}
+.step__n span{font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase}
+.step__t{font-size:1.1875rem;line-height:1.35;letter-spacing:-.01em}
+.step p{font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+.steps__foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;
+  margin-top:clamp(2rem,4vw,2.5rem);
+}
+.steps__foot .note{display:inline-flex;align-items:center;gap:.5rem;font-size:.9375rem;color:var(--text-secondary)}
+.steps__foot .note svg{width:18px;height:18px;color:var(--iron)}
+
+/* ---------- licensed (iron) ---------- */
+.licensed{
+  display:grid;gap:clamp(2.5rem,5vw,3rem);grid-template-columns:1fr;align-items:center;
+}
+@media (min-width:900px){.licensed{grid-template-columns:1.2fr .8fr}}
+.licensed h2{font-size:clamp(1.875rem,1.5rem + 1.5vw,2.75rem)}
+.licensed .lead a{color:var(--white);text-underline-offset:4px}
+.licensed__mark{justify-self:center;width:min(100%,15rem)}
+.licensed__mark img{width:100%;opacity:.92}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:56rem;border-bottom:1px solid var(--beige-300)}
+.faq details{border-top:1px solid var(--beige-300)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:1.5rem;padding:1.375rem 0;
+  font-size:1.125rem;line-height:1.35;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";flex:0 0 auto;width:16px;height:16px;position:relative;
+  background:
+    linear-gradient(var(--iron),var(--iron)) center/100% 2px no-repeat,
+    linear-gradient(var(--iron),var(--iron)) center/2px 100% no-repeat;
+  transition:transform var(--dur-fast) var(--ease);
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--iron)}
+.faq .a{padding:0 3rem 1.5rem 0;font-size:var(--t-body);line-height:1.65;color:var(--text-secondary);max-width:68ch}
+
+/* ---------- closing ---------- */
+.closing{position:relative;background:var(--black);color:var(--white);overflow:hidden}
+.closing__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.closing__scrim{position:absolute;inset:0;background:rgba(31,31,31,.62)}
+.closing__shape{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(28px,4vw,54px);transform:scaleY(-1);fill:var(--white)}
+.closing__inner{
+  position:relative;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:1.25rem;
+  padding-block:clamp(5.5rem,10vw,8.5rem) clamp(3.5rem,6vw,5rem);
+}
+.closing h2{max-width:20ch}
+.closing .lead{color:var(--text-on-inverse)}
+.closing .small{color:var(--grey-200)}
+.closing__wordmark{position:relative;overflow:hidden;height:clamp(3.5rem,8vw,8rem)}
+.closing__wordmark img{width:100%}
+
+/* ---------- footer ---------- */
+.foot{background:var(--black);color:var(--grey-200)}
+.foot .shell{padding-block:clamp(3rem,5vw,3.5rem) clamp(4.5rem,8vw,6rem);display:flex;flex-direction:column;gap:1.75rem}
+.foot__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.foot__top img{height:24px;width:auto}
+.foot__nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:var(--t-small)}
+.foot__nav a{color:var(--white);text-decoration:none}
+.foot__nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot__id{font-size:.8125rem;color:var(--white);padding-top:1.5rem;border-top:1px solid var(--border-inverse)}
+.foot__id a{color:var(--white)}
+.foot__legal{display:flex;flex-direction:column;gap:.75rem;font-size:var(--t-label);line-height:1.6;color:var(--grey-400);max-width:62rem}
+
+/* ---------- sticky mobile bar ---------- */
+.mobilebar{
+  position:fixed;left:0;right:0;bottom:0;z-index:200;
+  display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.625rem calc(.625rem + env(safe-area-inset-right)) calc(.625rem + env(safe-area-inset-bottom)) calc(.625rem + env(safe-area-inset-left));
+  background:var(--white);border-top:1px solid var(--grey-100);
+  transition:transform var(--dur-slow) var(--ease);
+}
+.mobilebar .btn{width:100%;padding-block:.875rem}
+.mobilebar.is-hidden{transform:translateY(110%)}
+@media (min-width:761px){.mobilebar{display:none}}
+@media (max-width:760px){body{padding-bottom:5rem}}
+
+/* ---------- scroll reveal (enhancement only) ---------- */
+.js-reveal [data-reveal]{opacity:0;transform:translateY(12px)}
+.js-reveal [data-reveal].is-in{
+  opacity:1;transform:none;
+  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
+}
 @media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  html{scroll-behavior:auto}
+  .js-reveal [data-reveal]{opacity:1;transform:none;transition:none}
 }
 </style>
-<!-- Google Tag Manager -->
+</head>
+<body>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5PCQ4CBV');</script>
-<!-- End Google Tag Manager -->
-</head>
-<body>
-<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PCQ4CBV"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager -->
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons used inline, Lucide 0.454.0 paths: phone, shield-check, arrow-right,
+     arrow-up-right, clock, plus. Functional only, never decorative. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<g id="i-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-arrow"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-ext"><path d="M7 7h10v10M7 17 17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-clock"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-check"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs></svg>
 
 <header class="masthead">
   <div class="shell">
-    <a class="logo-link" href="https://www.inframerisk.com" aria-label="InFrame Risk home"><img src="../assets/inframe-logo-white.png" alt="InFrame" width="1300" height="306"></a>
-    <a class="masthead__call" href="tel:+18668111207">Call an Advisor</a>
+    <a class="masthead__logo" href="https://www.inframerisk.com" aria-label="InFrame home">
+      <img src="../assets/inframe-logotype-black.svg" alt="InFrame" width="120" height="24">
+    </a>
+    <div class="masthead__right">
+      <a class="masthead__call" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="header" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>(866) 811-1207</span>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="header">Get a quote</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-<!-- 01 HERO -->
+<!-- ============ HERO ============ -->
 <section class="hero">
-  <img class="hero__img" src="../assets/inframe-hero-city.webp" alt="Aerial wireframe view of a city, with a tower crane over a building under construction">
+  <img class="hero__img" src="../assets/hero-site-team.jpg" alt="" fetchpriority="high" width="1600" height="1067">
   <div class="hero__scrim"></div>
-  <div class="hero__inner">
-    <div class="shell hero__grid">
-      <div class="hero__head">
-        <p class="eyebrow hero-eyebrow">Construction insurance and risk management</p>
-        <h1>A construction insurance broker that reads your contracts, not just your <span class="hl">renewal.</span></h1>
-        <p class="lede">InFrame is a specialist construction insurance broker for general contractors. We read your contracts, with owners above you and subs below you, against your policies, so your coverage matches the work you actually build.</p>
-      </div>
-      <div class="hero__form" id="request">
-        <div class="formwrap formcard">
-          <h2 class="formcard__title">Get a Quote</h2>
-          <p class="formcard__note">Takes 30 seconds. We&rsquo;ll follow up within one business day.</p>
-          <div class="fillout-embed"
-               data-fillout-id="fkqNiqeJmsus"
-               data-fillout-embed-type="standard"
-               data-fillout-inherit-parameters
-               data-fillout-dynamic-resize></div>
-        </div>
-      </div>
-      <div class="hero__tail">
-        <div class="hero__ctas">
-          <a class="btn" href="#request">Get a Quote</a>
-          <a class="btn btn--secondary" href="tel:+18668111207">Call (866) 811-1207</a>
-        </div>
-        <p class="cta-note">Prefer to talk? Call a licensed advisor.</p>
-        <p class="licensing">Licensed in all 50 states and DC &middot; InFrame Insurance Services LLC</p>
+  <div class="shell hero__inner">
+    <div class="hero__head">
+      <p class="eyebrow">Construction insurance and risk management</p>
+      <h1>A construction insurance broker that reads your contracts, not just your renewal.</h1>
+      <p class="lead">InFrame is a specialist construction insurance broker for general contractors. We read your contracts, with owners above you and subs below you, against your policies, so your coverage matches the work you actually build.</p>
+    </div>
+
+    <div class="hero__form" id="request">
+      <div class="formcard">
+        <h2 class="formcard__title">Get a quote</h2>
+        <p class="formcard__note">Takes 30 seconds. We&rsquo;ll follow up the same business day.</p>
+        <div class="fillout-embed"
+             data-fillout-id="fkqNiqeJmsus"
+             data-fillout-embed-type="standard"
+             data-fillout-inherit-parameters
+             data-fillout-dynamic-resize></div>
       </div>
     </div>
+
+    <div class="hero__tail">
+      <div class="ctas">
+        <a class="btn btn--primary" href="#request"
+           data-cta="cta_click" data-cta-id="get_quote" data-cta-location="hero">
+          Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--on-dark" href="tel:+18668111207"
+           data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="hero" data-cta-type="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+        </a>
+      </div>
+      <p class="hero__trust">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+        Licensed in all 50 states and DC · InFrame Insurance Services LLC
+      </p>
+    </div>
   </div>
+  <svg class="hero__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,100 L0,0 L45.21,0 L45.21,22.64 L68.95,22.64 L68.95,55.25 L82.10,55.25 L82.10,37.86 L100,37.86 L100,100 Z"/></svg>
 </section>
 
-<!-- 02 QUALIFICATION STRIP -->
-<section class="qualstrip">
-  <div class="shell">
-    <h2 class="eyebrow">What we handle</h2>
-    <ul class="trade-list trades">
-      <li>Insurance placement</li>
-      <li>Risk management</li>
-      <li>Contract review</li>
-      <li>Certificates</li>
-      <li>Claims support</li>
-      <li>Subcontractor compliance</li>
+<!-- ============ WHAT WE HANDLE ============ -->
+<section class="band--beige handle">
+  <div class="shell handle__grid">
+    <h2>What we handle</h2>
+    <ul class="handle__list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Insurance placement</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Risk management</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Contract review</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Certificates</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Claims support</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Subcontractor compliance</li>
     </ul>
   </div>
 </section>
 
-<!-- 03 TENSION + THE FOUR QUESTIONS -->
-<section class="band band--dots tension">
+<!-- ============ CLIENT RESULTS ============ -->
+<section class="band band--white">
   <div class="shell">
-    <span class="rule-amber"></span>
-    <h2>Your broker should always understand the business behind the policy.</h2>
-    <p class="copy">Insurance affects operations and finance, yet for most mid-market contractors it is still handled as a transaction. Your broker needs to understand how you operate, the market you work in, and the businesses you contract with. Without that, they cannot represent you properly to insurers, and work gets held up or lost.</p>
-    <div class="tiles">
-      <article class="tile">
-        <div class="tile-head"><div class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></div><h3>Can I bid the job?</h3></div>
-        <p>Owners and lenders set requirements before you can bid. Your program can also be a lever, not just overhead to bake into a bid.</p>
-      </article>
-      <article class="tile">
-        <div class="tile-head"><div class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div><h3>Can my subs get on site?</h3></div>
-        <p>Prevent delays and bad experiences with subs mobilizing before their paperwork clears.</p>
-      </article>
-      <article class="tile">
-        <div class="tile-head"><div class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Am I covered when things go wrong?</h3></div>
-        <p>Having insurance does not always mean your business is protected when things go wrong.</p>
-      </article>
-      <article class="tile">
-        <div class="tile-head"><div class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Can I close out and get paid?</h3></div>
-        <p>Retention sits until every sub&rsquo;s closeout document lands. One missing certificate delays payment.</p>
-      </article>
-    </div>
-    <div class="cta-pair">
-      <div class="row">
-        <a class="btn" href="#request">Get a Quote</a>
+    <div class="proof__head" data-reveal>
+      <div>
+        <p class="eyebrow">Client results</p>
+        <h2>What changes in the first weeks, not the first year.</h2>
       </div>
+      <p class="lead">Three contractors who moved their programs to InFrame. Each story is published in full on inframerisk.com.</p>
     </div>
 
+    <div class="cases">
+      <article class="case" data-reveal>
+        <span class="case__tag">Construction</span>
+        <p class="case__who">DHR Construction · Golf course construction · American Canyon, CA</p>
+        <h3>Switched brokers a week before renewal.</h3>
+        <p class="small">Four years running, the previous broker delivered renewal quotes in the final 10 days. InFrame took over the placement and bound all five core lines, then issued all 87 certificates two days before the policies took effect. The workers&rsquo; compensation renewal came back 17% lower from a top carrier.</p>
+        <div class="case__stat">
+          <span class="case__num">5 days</span>
+          <span class="case__cap">From broker change to a bound core program</span>
+        </div>
+        <a class="case__link" href="https://www.inframerisk.com/case-studies/dhr-construction"
+           data-cta="cta_click" data-cta-id="case_dhr" data-cta-location="client_results">
+          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+      </article>
+
+      <article class="case" data-reveal>
+        <span class="case__tag">Construction</span>
+        <p class="case__who">Leonard&rsquo;s Services · Flooring and tile subcontractor · Anaheim, CA</p>
+        <h3>Certificates that keep builder payments moving.</h3>
+        <p class="small">Large builders pay on fixed cycles and expect a current certificate on file before they release payment. InFrame consolidated the main program plus five more policies, then built nine master templates to serve 39 builders, owners and partners.</p>
+        <div class="case__stat">
+          <span class="case__num">178</span>
+          <span class="case__cap">Certificates issued since renewal &mdash; 164 in the first three days</span>
+        </div>
+        <a class="case__link" href="https://www.inframerisk.com/case-studies/leonards-services"
+           data-cta="cta_click" data-cta-id="case_leonards" data-cta-location="client_results">
+          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+      </article>
+
+      <article class="case" data-reveal>
+        <span class="case__tag">Construction</span>
+        <p class="case__who">Kiely Properties · Home builder · Wentzville, MO</p>
+        <h3>Builder&rsquo;s risk bound the day the lender asked.</h3>
+        <p class="small">A construction loan was set to close on October 7 and builder&rsquo;s risk was the bank&rsquo;s last condition. One call became a complete submission, the binder named the bank as mortgagee, coverage started at 12:01 the next morning, and the loan closed on time.</p>
+        <div class="case__stat">
+          <span class="case__num">12 min</span>
+          <span class="case__cap">One call, quoted and bound the same day</span>
+        </div>
+        <a class="case__link" href="https://www.inframerisk.com/case-studies/kiely-properties"
+           data-cta="cta_click" data-cta-id="case_kiely" data-cta-location="client_results">
+          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <blockquote class="proof__quote" data-reveal>
+      <p>&ldquo;It feels like we were an afterthought.&rdquo;</p>
+      <cite>Aaron Kappe, Operations, DHR Construction &mdash; on the broker he replaced</cite>
+    </blockquote>
+
+    <div class="ctas" style="margin-top:clamp(2rem,4vw,2.75rem)" data-reveal>
+      <a class="btn btn--primary" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="client_results">
+        Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--outline" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="client_results" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- 05 DARK OUTCOMES GRID -->
-<section class="band band--dark">
+<!-- ============ THE FOUR QUESTIONS ============ -->
+<section class="band band--beige">
   <div class="shell">
-    <p class="eyebrow">What changes</p>
-    <h2>How your business operates shapes every insurance and risk decision we make.</h2>
-    <div class="outcomes">
-      <div class="outcome">
-        <span class="rule-amber"></span>
+    <div class="proof__head" data-reveal>
+      <div>
+        <p class="eyebrow">What&rsquo;s at stake</p>
+        <h2>Your broker should always understand the business behind the policy.</h2>
+      </div>
+      <p class="lead">Insurance affects operations and finance, yet for most mid-market contractors it is still handled as a transaction. Without a broker who understands how you operate, work gets held up or lost.</p>
+    </div>
+    <div class="qgrid">
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">01</span>
+        <h3>Can I bid the job?</h3>
+        <p>Owners and lenders set requirements before you can bid. Your program can also be a lever, not just overhead to bake into a bid.</p>
+      </div>
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">02</span>
+        <h3>Can my subs get on site?</h3>
+        <p>Prevent delays and bad experiences with subs mobilizing before their paperwork clears.</p>
+      </div>
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">03</span>
+        <h3>Am I covered when things go wrong?</h3>
+        <p>Having insurance does not always mean your business is protected when things go wrong.</p>
+      </div>
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">04</span>
+        <h3>Can I close out and get paid?</h3>
+        <p>Retention sits until every sub&rsquo;s closeout document lands. One missing certificate delays payment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT CHANGES ============ -->
+<section class="band band--black">
+  <div class="shell">
+    <div style="max-width:52rem;margin-bottom:clamp(2.5rem,5vw,4rem)" data-reveal>
+      <p class="eyebrow">How we work together</p>
+      <h2>How your business operates shapes every insurance and risk decision we make.</h2>
+    </div>
+    <div class="changes">
+      <div class="change" data-reveal>
         <h3>Show up prepared</h3>
         <p>We read your program from the inside and collect market data from the outside before the first real meeting.</p>
       </div>
-      <div class="outcome">
-        <span class="rule-amber"></span>
+      <div class="change" data-reveal>
         <h3>Bid more of the work you want</h3>
         <p>We check your program against what owners and developers in your counties actually require, so you find out you are ineligible before you lose the job, not after.</p>
       </div>
-      <div class="outcome">
-        <span class="rule-amber"></span>
+      <div class="change" data-reveal>
         <h3>Certificates read, not filed</h3>
         <p>Every sub certificate, and ideally the policy behind it, checked against your contract&rsquo;s requirements and the project requirements more broadly.</p>
       </div>
-      <div class="outcome">
-        <span class="rule-amber"></span>
+      <div class="change" data-reveal>
         <h3>Go to market with a real story</h3>
         <p>Your operations translated into a submission underwriters can price properly, instead of a form that makes you look like everyone else.</p>
       </div>
-      <div class="outcome">
-        <span class="rule-amber"></span>
+      <div class="change" data-reveal>
         <h3>Run the renewal as a project, not a deadline</h3>
-        <p>We start working on renewals at least a quarter out to get the best terms going forward. We also make sure coverage is designed around next year&rsquo;s work and a full understanding of your obligations and requirements.</p>
+        <p>We start working on renewals at least a quarter out to get the best terms going forward, with coverage designed around next year&rsquo;s work.</p>
       </div>
-      <div class="outcome">
-        <span class="rule-amber"></span>
+      <div class="change" data-reveal>
         <h3>Know what you are actually paying for</h3>
         <p>Costs allocated to the projects, payroll classes and entities that generate them, so the annual audit is not the first time you see it.</p>
       </div>
     </div>
-    <div class="cta-pair">
-      <div class="row">
-        <a class="btn" href="#request">Get a Quote</a>
-      </div>
+    <div class="ctas" style="margin-top:clamp(1.5rem,3vw,2rem)" data-reveal>
+      <a class="btn btn--light" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="what_changes">
+        Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--on-dark" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="what_changes" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+      </a>
     </div>
-
   </div>
 </section>
 
-<!-- 06 THE PLAN -->
-<section class="band band--light">
+<!-- ============ THREE STEPS ============ -->
+<section class="band band--beige">
   <div class="shell">
-    <span class="rule-amber"></span>
-    <h2 class="measure">Three steps. No commitment until you&rsquo;ve seen the work.</h2>
+    <div class="steps__head">
+      <div data-reveal>
+        <p class="eyebrow">How it starts</p>
+        <h2>Three steps. No commitment until you&rsquo;ve seen the work.</h2>
+      </div>
+      <img src="../assets/sketch-documents.webp" alt="" loading="lazy" decoding="async" width="900" height="624">
+    </div>
     <div class="steps">
-      <div class="step">
-        <span class="n">Step <b>01</b></span>
-        <p><b>Send us your contracts, your subcontracts from one project, and your current policies.</b> Whatever you have. We do not need it organized.</p>
+      <div class="step" data-reveal>
+        <div class="step__n"><span>Step</span><b>01</b></div>
+        <p class="step__t">Send us your contracts, your subcontracts from one project, and your current policies.</p>
+        <p>Whatever you have. We do not need it organized.</p>
       </div>
-      <div class="step">
-        <span class="n">Step <b>02</b></span>
-        <p><b>We read both, against each other.</b> Line by line: what your contracts require and what your policies actually deliver.</p>
+      <div class="step" data-reveal>
+        <div class="step__n"><span>Step</span><b>02</b></div>
+        <p class="step__t">We read both, against each other.</p>
+        <p>Line by line: what your contracts require and what your policies actually deliver.</p>
       </div>
-      <div class="step">
-        <span class="n">Step <b>03</b></span>
-        <p><b>You get a written picture.</b> Where the two diverge, what it exposes, and what it would take to close it.</p>
-      </div>
-    </div>
-    <p class="turnaround">Most reviews come back within three business days.</p>
-    <div class="cta-pair">
-      <div class="row">
-        <a class="btn" href="#request">Get a Quote</a>
+      <div class="step" data-reveal>
+        <div class="step__n"><span>Step</span><b>03</b></div>
+        <p class="step__t">You get a written picture.</p>
+        <p>Where the two diverge, what it exposes, and what it would take to close it.</p>
       </div>
     </div>
-
+    <div class="steps__foot" data-reveal>
+      <span class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>Most reviews come back within three business days.</span>
+      <div class="ctas">
+        <a class="btn btn--primary" href="#request"
+           data-cta="cta_click" data-cta-id="get_quote" data-cta-location="how_it_works">
+          Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--outline" href="tel:+18668111207"
+           data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="how_it_works" data-cta-type="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 08 NATIONAL LICENSING -->
-<section class="band band--dark licensing-band" id="licenses">
-  <div class="shell">
-    <p class="eyebrow">Licensed in 50 states and DC</p>
-    <h2>InFrame Insurance Services LLC is a national licensed insurance brokerage.</h2>
-    <p class="npn">NPN 22200284. <button type="button" class="license-toggle" aria-expanded="false" aria-controls="licensePanel"><span class="license-toggle__label">See our licenses here.</span><svg class="license-toggle__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></p>
-
-    <div class="license-panel" id="licensePanel" hidden>
-      <p class="license-panel__hint">Click on the license number to copy to your clipboard</p>
-      <ul class="license-list"><li class="license-row"><span class="license-row__state">Alabama</span><button type="button" class="license-row__number" data-num="3004195827" aria-label="Copy Alabama license number 3004195827"><span class="license-row__value">3004195827</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Alaska</span><button type="button" class="license-row__number" data-num="3004201695" aria-label="Copy Alaska license number 3004201695"><span class="license-row__value">3004201695</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Arizona</span><button type="button" class="license-row__number" data-num="3004195639" aria-label="Copy Arizona license number 3004195639"><span class="license-row__value">3004195639</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Arkansas</span><button type="button" class="license-row__number" data-num="3004195617" aria-label="Copy Arkansas license number 3004195617"><span class="license-row__value">3004195617</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">California</span><button type="button" class="license-row__number" data-num="6019212" aria-label="Copy California license number 6019212"><span class="license-row__value">6019212</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Colorado</span><button type="button" class="license-row__number" data-num="945106" aria-label="Copy Colorado license number 945106"><span class="license-row__value">945106</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Connecticut</span><button type="button" class="license-row__number" data-num="3004195800" aria-label="Copy Connecticut license number 3004195800"><span class="license-row__value">3004195800</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Delaware</span><button type="button" class="license-row__number" data-num="3004195666" aria-label="Copy Delaware license number 3004195666"><span class="license-row__value">3004195666</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">District of Columbia</span><button type="button" class="license-row__number" data-num="3004195675" aria-label="Copy District of Columbia license number 3004195675"><span class="license-row__value">3004195675</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Florida</span><button type="button" class="license-row__number" data-num="L137088" aria-label="Copy Florida license number L137088"><span class="license-row__value">L137088</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Georgia</span><button type="button" class="license-row__number" data-num="245620" aria-label="Copy Georgia license number 245620"><span class="license-row__value">245620</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Hawaii</span><button type="button" class="license-row__number" data-num="3004195736" aria-label="Copy Hawaii license number 3004195736"><span class="license-row__value">3004195736</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Idaho</span><button type="button" class="license-row__number" data-num="3004197992" aria-label="Copy Idaho license number 3004197992"><span class="license-row__value">3004197992</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Illinois</span><button type="button" class="license-row__number" data-num="3004195655" aria-label="Copy Illinois license number 3004195655"><span class="license-row__value">3004195655</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Indiana</span><button type="button" class="license-row__number" data-num="4215463" aria-label="Copy Indiana license number 4215463"><span class="license-row__value">4215463</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Iowa</span><button type="button" class="license-row__number" data-num="3004195762" aria-label="Copy Iowa license number 3004195762"><span class="license-row__value">3004195762</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Kansas</span><button type="button" class="license-row__number" data-num="3004195667" aria-label="Copy Kansas license number 3004195667"><span class="license-row__value">3004195667</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Kentucky</span><button type="button" class="license-row__number" data-num="DOI-1459136" aria-label="Copy Kentucky license number DOI-1459136"><span class="license-row__value">DOI-1459136</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Louisiana</span><button type="button" class="license-row__number" data-num="1254990" aria-label="Copy Louisiana license number 1254990"><span class="license-row__value">1254990</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Maine</span><button type="button" class="license-row__number" data-num="AGN547085" aria-label="Copy Maine license number AGN547085"><span class="license-row__value">AGN547085</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Maryland</span><button type="button" class="license-row__number" data-num="3004195687" aria-label="Copy Maryland license number 3004195687"><span class="license-row__value">3004195687</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Massachusetts</span><button type="button" class="license-row__number" data-num="3004198769" aria-label="Copy Massachusetts license number 3004198769"><span class="license-row__value">3004198769</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Michigan</span><button type="button" class="license-row__number" data-num="22200284" aria-label="Copy Michigan license number 22200284"><span class="license-row__value">22200284</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Minnesota</span><button type="button" class="license-row__number" data-num="41035081" aria-label="Copy Minnesota license number 41035081"><span class="license-row__value">41035081</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Mississippi</span><button type="button" class="license-row__number" data-num="15056027" aria-label="Copy Mississippi license number 15056027"><span class="license-row__value">15056027</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Missouri</span><button type="button" class="license-row__number" data-num="3004198069" aria-label="Copy Missouri license number 3004198069"><span class="license-row__value">3004198069</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Montana</span><button type="button" class="license-row__number" data-num="3004195700" aria-label="Copy Montana license number 3004195700"><span class="license-row__value">3004195700</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Nebraska</span><button type="button" class="license-row__number" data-num="3004195746" aria-label="Copy Nebraska license number 3004195746"><span class="license-row__value">3004195746</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Nevada</span><button type="button" class="license-row__number" data-num="4215472" aria-label="Copy Nevada license number 4215472"><span class="license-row__value">4215472</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">New Hampshire</span><button type="button" class="license-row__number" data-num="3004195752" aria-label="Copy New Hampshire license number 3004195752"><span class="license-row__value">3004195752</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">New Jersey</span><button type="button" class="license-row__number" data-num="3004195743" aria-label="Copy New Jersey license number 3004195743"><span class="license-row__value">3004195743</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">New Mexico</span><button type="button" class="license-row__number" data-num="3004202863" aria-label="Copy New Mexico license number 3004202863"><span class="license-row__value">3004202863</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">New York</span><button type="button" class="license-row__number" data-num="1972896" aria-label="Copy New York license number 1972896"><span class="license-row__value">1972896</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">North Carolina</span><button type="button" class="license-row__number" data-num="3004195799" aria-label="Copy North Carolina license number 3004195799"><span class="license-row__value">3004195799</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">North Dakota</span><button type="button" class="license-row__number" data-num="3004195703" aria-label="Copy North Dakota license number 3004195703"><span class="license-row__value">3004195703</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Ohio</span><button type="button" class="license-row__number" data-num="1739012" aria-label="Copy Ohio license number 1739012"><span class="license-row__value">1739012</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Oklahoma</span><button type="button" class="license-row__number" data-num="3004195723" aria-label="Copy Oklahoma license number 3004195723"><span class="license-row__value">3004195723</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Oregon</span><button type="button" class="license-row__number" data-num="3004199016" aria-label="Copy Oregon license number 3004199016"><span class="license-row__value">3004199016</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Pennsylvania</span><button type="button" class="license-row__number" data-num="1314183" aria-label="Copy Pennsylvania license number 1314183"><span class="license-row__value">1314183</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Rhode Island</span><button type="button" class="license-row__number" data-num="3004195729" aria-label="Copy Rhode Island license number 3004195729"><span class="license-row__value">3004195729</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">South Carolina</span><button type="button" class="license-row__number" data-num="3004195717" aria-label="Copy South Carolina license number 3004195717"><span class="license-row__value">3004195717</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">South Dakota</span><button type="button" class="license-row__number" data-num="22200284" aria-label="Copy South Dakota license number 22200284"><span class="license-row__value">22200284</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Tennessee</span><button type="button" class="license-row__number" data-num="3004195785" aria-label="Copy Tennessee license number 3004195785"><span class="license-row__value">3004195785</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Texas</span><button type="button" class="license-row__number" data-num="3490153" aria-label="Copy Texas license number 3490153"><span class="license-row__value">3490153</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Utah</span><button type="button" class="license-row__number" data-num="1117071" aria-label="Copy Utah license number 1117071"><span class="license-row__value">1117071</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Vermont</span><button type="button" class="license-row__number" data-num="3004195792" aria-label="Copy Vermont license number 3004195792"><span class="license-row__value">3004195792</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Virginia</span><button type="button" class="license-row__number" data-num="166489" aria-label="Copy Virginia license number 166489"><span class="license-row__value">166489</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Washington</span><button type="button" class="license-row__number" data-num="1357751" aria-label="Copy Washington license number 1357751"><span class="license-row__value">1357751</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">West Virginia</span><button type="button" class="license-row__number" data-num="3004195822" aria-label="Copy West Virginia license number 3004195822"><span class="license-row__value">3004195822</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Wisconsin</span><button type="button" class="license-row__number" data-num="3004195739" aria-label="Copy Wisconsin license number 3004195739"><span class="license-row__value">3004195739</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li><li class="license-row"><span class="license-row__state">Wyoming</span><button type="button" class="license-row__number" data-num="666822" aria-label="Copy Wyoming license number 666822"><span class="license-row__value">666822</span><span class="license-row__copied" aria-hidden="true">Copied</span></button></li></ul>
-    </div>
-
-    <div class="licensed-map" aria-hidden="true">
-      <img src="https://inframerisk.com/assets/us-states-outline.svg" alt="" width="1017" height="639" loading="lazy" decoding="async">
-    </div>
-    <div class="cta-pair">
-      <div class="row">
-        <a class="btn" href="#request">Get a Quote</a>
+<!-- ============ LICENSED ============ -->
+<section class="band band--iron">
+  <div class="shell licensed">
+    <div data-reveal>
+      <p class="eyebrow">Licensed in 50 states and DC</p>
+      <h2>InFrame Insurance Services LLC is a national licensed insurance brokerage.</h2>
+      <p class="lead" style="margin-top:1.25rem">NPN 22200284 · CA license 6019212 ·
+        <a href="https://www.inframerisk.com/#licenses">See our licenses</a>
+      </p>
+      <div class="ctas" style="margin-top:2rem">
+        <a class="btn btn--light" href="#request"
+           data-cta="cta_click" data-cta-id="get_quote" data-cta-location="licensing">
+          Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--on-dark" href="tel:+18668111207"
+           data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="licensing" data-cta-type="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+        </a>
       </div>
     </div>
-
+    <div class="licensed__mark" aria-hidden="true">
+      <img src="../assets/inframe-logomark-white.svg" alt="" loading="lazy" width="240" height="240">
+    </div>
   </div>
 </section>
 
-<!-- 09 FAQ -->
-<section class="band band--light">
+<!-- ============ FAQ ============ -->
+<section class="band band--white">
   <div class="shell">
-    <span class="rule-amber"></span>
-    <h2>Questions about working with InFrame</h2>
+    <div style="margin-bottom:clamp(2rem,4vw,3rem)" data-reveal>
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions about working with InFrame</h2>
+    </div>
     <div class="faq">
-      <details>
-        <summary>What does InFrame Risk do?</summary>
-        <p class="a">InFrame Risk is a construction and real estate insurance broker. We place and service insurance programs for mid-market specialty contractors, general contractors, and property owners, and we read the contracts, leases, and policies behind every certificate so you know where you stand, and where your subs do.</p>
+      <details open>
+        <summary>What does InFrame do?</summary>
+        <p class="a">InFrame is a construction and real estate insurance broker. We place and service insurance programs for mid-market specialty contractors, general contractors and property owners, and we read the contracts, leases and policies behind every certificate so you know where you stand, and where your subs do.</p>
       </details>
       <details>
         <summary>What does a construction insurance broker do?</summary>
-        <p class="a">A construction insurance broker represents your business, not an insurance company. They assess your risk, take your program to multiple carriers, negotiate coverage and price, and service the account all year: certificates, endorsements, audits, and claims. A specialist broker also reviews the contracts that drive your insurance requirements.</p>
+        <p class="a">A construction insurance broker represents your business, not an insurance company. They assess your risk, take your program to multiple carriers, negotiate coverage and price, and service the account all year: certificates, endorsements, audits and claims. A specialist broker also reviews the contracts that drive your insurance requirements.</p>
       </details>
       <details>
         <summary>How is InFrame different from a traditional insurance broker?</summary>
-        <p class="a">Most brokers focus on the renewal and treat certificates as paperwork. We start with how your business actually operates, including your contracts, subs, tenants, and entities, and build your program around that. Compliance tracking runs all year, and a licensed advisor checks the work.</p>
+        <p class="a">Most brokers focus on the renewal and treat certificates as paperwork. We start with how your business actually operates, including your contracts, subs, tenants and entities, and build your program around that. Compliance tracking runs all year, and a licensed advisor checks the work.</p>
+      </details>
+      <details>
+        <summary>Why isn&rsquo;t a certificate of insurance enough?</summary>
+        <p class="a">A certificate of insurance is a one-page summary of coverage on the day it was issued. It doesn&rsquo;t show exclusions, can&rsquo;t confirm required endorsements are on the policy, and doesn&rsquo;t change the policy. The gaps that cause claim problems usually sit in the policy itself or in a mismatch with the contract.</p>
       </details>
       <details>
         <summary>Is InFrame an insurance broker or a software company?</summary>
-        <p class="a">A licensed insurance broker first. Our construction risk management platform is how we deliver the service: it collects and reviews contracts, certificates, and policies so problems surface before a claim does. You work with experienced construction insurance advisors, and the technology does the reading.</p>
+        <p class="a">A licensed insurance broker first. Our construction risk management platform is how we deliver the service: it collects and reviews contracts, certificates and policies so problems surface before a claim does. You work with experienced construction insurance advisors, and the technology does the reading.</p>
       </details>
       <details>
         <summary>When is the right time to switch insurance brokers?</summary>
-        <p class="a">Four to six months before renewal is ideal, since complex programs take time to underwrite. If a claim, a compliance miss, or a premium spike has you questioning your current setup, you don&rsquo;t have to wait: a broker of record letter can move servicing to InFrame mid-term without canceling your policies.</p>
+        <p class="a">Four to six months before renewal is ideal, since complex programs take time to underwrite. If a claim, a compliance miss or a premium spike has you questioning your current setup, you don&rsquo;t have to wait: a broker of record letter can move servicing to InFrame mid-term without canceling your policies.</p>
       </details>
       <details>
         <summary>Is InFrame a fit for our company?</summary>
-        <p class="a">We work with mid-market general contractors. Companies running enough concurrent projects that contracts, subcontractor coverage and certificates have become real operating risk, and not so large that they are a national broker&rsquo;s priority account. If that&rsquo;s you, we&rsquo;ll start with a review of your current program and contracts.</p>
+        <p class="a">We work with mid-market general contractors: companies running enough concurrent projects that contracts, subcontractor coverage and certificates have become real operating risk, and not so large that they are a national broker&rsquo;s priority account. If that&rsquo;s you, we&rsquo;ll start with a review of your current program and contracts.</p>
       </details>
     </div>
-    <div class="cta-pair">
-      <div class="row">
-        <a class="btn" href="#request">Get a Quote</a>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<!-- 10 CLOSING CTA -->
-<section class="band band--dark band--tight closing">
-  <div class="shell">
-    <span class="rule-amber"></span>
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <img class="closing__img" src="../assets/cta-workers.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1067">
+  <div class="closing__scrim"></div>
+  <svg class="closing__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,100 L0,0 L42.67,0 L42.67,29.50 L61.86,29.50 L61.86,75.46 L82.25,75.46 L82.25,50.65 L99.97,50.65 L100,100 Z"/></svg>
+  <div class="shell closing__inner">
     <h2>See what a specialist notices about your business.</h2>
-    <p class="copy">Send us what you have. We will tell you what we see.</p>
-    <div class="cta-pair">
-      <div class="row">
-        <a class="btn" href="#request">Get a Quote</a>
-        <a class="btn btn--secondary" href="tel:+18668111207">Call an Advisor</a>
-      </div>
+    <p class="lead">Send us what you have. We will tell you what we see.</p>
+    <div class="ctas ctas--center" style="margin-top:.5rem">
+      <a class="btn btn--primary" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="closing">
+        Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--on-dark" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="closing" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+      </a>
     </div>
-    <p class="trustline">Licensed in all 50 states and DC &middot; InFrame Insurance Services LLC</p>
+    <p class="small">Licensed in all 50 states and DC · InFrame Insurance Services LLC</p>
+  </div>
+  <div class="shell closing__wordmark" aria-hidden="true">
+    <img src="../assets/inframe-logotype-white.svg" alt="" loading="lazy">
   </div>
 </section>
 
@@ -800,57 +771,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer class="foot">
   <div class="shell">
     <div class="foot__top">
-      <a class="logo-link" href="https://www.inframerisk.com" aria-label="InFrame Risk home"><img src="../assets/inframe-logo-white.png" alt="InFrame" width="1300" height="306"></a>
-      <nav class="foot__nav" aria-label="Legal">
-        <a href="https://inframerisk.com/privacy">Privacy</a>
-        <a href="https://inframerisk.com/terms">Terms</a>
-        <a href="https://inframerisk.com">Licenses</a>
+      <a href="https://www.inframerisk.com" aria-label="InFrame home">
+        <img src="../assets/inframe-logotype-white.svg" alt="InFrame" width="120" height="24" loading="lazy">
+      </a>
+      <nav class="foot__nav">
+        <a href="https://www.inframerisk.com/privacy">Privacy</a>
+        <a href="https://www.inframerisk.com/terms">Terms</a>
+        <a href="https://www.inframerisk.com/#licenses">Licenses</a>
+        <a href="https://trust.inframerisk.com/">Trust Center</a>
       </nav>
     </div>
-    <p class="foot__id">
-      InFrame Insurance Services LLC<span class="sep">&middot;</span>Licensed in all 50 states and DC<span class="sep">&middot;</span>NPN 22200284<span class="sep">&middot;</span>CA license: 6019212<span class="sep">&middot;</span><a href="tel:+18668111207">(866) 811-1207</a>
+    <p class="foot__id">InFrame Insurance Services LLC · Licensed in all 50 states and DC · NPN 22200284 · CA license: 6019212 ·
+      <a href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="footer" data-cta-type="phone">(866) 811-1207</a>
     </p>
     <div class="foot__legal">
       <p>InFrame Insurance Services LLC (&ldquo;InFrame&rdquo;) is a licensed insurance agency and is licensed in all 50 states and the District of Columbia. InFrame is not an insurance company, does not underwrite insurance, and does not make coverage, claim, or underwriting determinations. All insurance coverage is subject to the terms, conditions, limitations, exclusions, and underwriting requirements of the applicable policy and insurer. The availability of any insurance product, quote, or coverage is not guaranteed.</p>
       <p>The information provided on this website, through our platform, or in connection with our services is for general informational and business purposes only and does not constitute legal, tax, financial, or other professional advice. Risk mitigation tools, recommendations, assessments, and related services are designed to help users identify and manage potential risks, but they do not eliminate risk, guarantee compliance, prevent losses, or ensure that insurance coverage will apply to any particular claim or circumstance.</p>
       <p>InFrame receives compensation from insurers based on the premiums for the insurance policies it sells. Additional information is available upon request.</p>
+      <p>&copy; 2026 InFrame Risk Inc. All rights reserved.</p>
     </div>
-    <p class="foot__copy">&copy; 2026 InFrame Risk Inc. All rights reserved.</p>
   </div>
 </footer>
 
-<nav class="mobilebar is-hidden" aria-label="Quick actions">
-  <a class="btn btn--secondary" href="tel:+18668111207"><svg class="mobilebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>Call now</a>
-  <a class="btn" href="#request">Get a Quote</a>
-</nav>
-
-<script>
-/* License disclosure: toggle the panel, and copy a number on click. */
-(function () {
-  var toggle = document.querySelector(".license-toggle");
-  var panel = document.getElementById("licensePanel");
-  if (toggle && panel) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", open ? "false" : "true");
-      panel.hidden = open;
-    });
-  }
-  document.querySelectorAll(".license-row__number").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var num = btn.getAttribute("data-num");
-      var done = function () {
-        btn.classList.add("is-copied");
-        setTimeout(function () { btn.classList.remove("is-copied"); }, 1400);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).then(done, done);
-      } else { done(); }
-    });
-  });
-})();
-
-</script>
+<div class="mobilebar is-hidden">
+  <a class="btn btn--primary" href="tel:+18668111207"
+     data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="mobile_bar" data-cta-type="phone">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call now
+  </a>
+  <a class="btn btn--outline" href="#request"
+     data-cta="cta_click" data-cta-id="get_quote" data-cta-location="mobile_bar">Get a quote</a>
+</div>
 
 <script>
 /* Put attribution in the query string so Fillout's inherit-parameters
@@ -905,6 +856,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   } catch (e) {}
 })();
 </script>
+
+<script>
+/* Tag Manager events. Additive: nothing here replaces an existing
+   trigger, and every tel: href is unchanged so the call trigger
+   configured inside the container keeps matching.
+   Events pushed: cta_click, form_view, form_start. */
+(function () {
+  var dl = window.dataLayer = window.dataLayer || [];
+  var sent = {};
+
+  function push(event, el) {
+    dl.push({
+      event: event,
+      cta_id: el ? (el.getAttribute("data-cta-id") || "") : "",
+      cta_location: el ? (el.getAttribute("data-cta-location") || "") : "",
+      cta_type: el ? (el.getAttribute("data-cta-type") || "") : "",
+      cta_text: el ? el.textContent.trim().slice(0, 80) : "",
+      page_variant: document.documentElement.getAttribute("data-variant") || ""
+    });
+  }
+
+  /* Capture phase, so a click still reports even if something else
+     stops the event on its way back up. */
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-cta]") : null;
+    if (el) { push(el.getAttribute("data-cta"), el); }
+  }, true);
+
+  var form = document.getElementById("request");
+  if (!form) { return; }
+
+  /* form_view: the hero form card has been at least a tenth on screen. */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting && !sent.form_view) {
+          sent.form_view = true;
+          push("form_view", form);
+          io.disconnect();
+        }
+      }
+    }, { threshold: 0.1 });
+    io.observe(form);
+  } else {
+    sent.form_view = true;
+    push("form_view", form);
+  }
+
+  /* form_start: Fillout renders in a cross-origin iframe, so keystrokes
+     inside it are not readable from this page. What is observable is the
+     window losing focus to that iframe, which only happens once the
+     visitor has clicked or tabbed into the form. Fires at most once. */
+  window.addEventListener("blur", function () {
+    if (sent.form_start) { return; }
+    var active = document.activeElement;
+    if (active && active.tagName === "IFRAME" && form.contains(active)) {
+      sent.form_start = true;
+      push("form_start", form);
+    }
+  });
+})();
+</script>
+
 <script>
 /* Sticky mobile bar: hide it while the hero form is on screen, show it
    once the visitor has scrolled past. Without IntersectionObserver the
@@ -924,7 +938,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }, { threshold: 0.12 }).observe(form);
 })();
 </script>
-<script src="https://server.fillout.com/embed/v1/"></script>
 
+<script>
+/* Scroll reveal: fade + 12px rise, 600ms, brand easing. Purely an
+   enhancement — the class that hides elements is only added when the
+   observer exists, so without JS every section is visible at rest.
+   Reduced motion shows everything with no transition. */
+(function () {
+  var els = document.querySelectorAll("[data-reveal]");
+  if (!els.length || !("IntersectionObserver" in window)) { return; }
+  document.documentElement.classList.add("js-reveal");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e, i) {
+      if (!e.isIntersecting) { return; }
+      var d = Math.min(i, 4) * 60;
+      setTimeout(function () { e.target.classList.add("is-in"); }, d);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+  /* Failsafe: if anything goes wrong, show everything after 3s. */
+  setTimeout(function () {
+    document.querySelectorAll("[data-reveal]:not(.is-in)").forEach(function (el) {
+      el.classList.add("is-in");
+    });
+  }, 3000);
+})();
+</script>
+
+<script src="https://server.fillout.com/embed/v1/"></script>
 </body>
 </html>
