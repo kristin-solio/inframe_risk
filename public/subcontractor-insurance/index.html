@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#1F1F1F">
+<title>Specialty Trade Contractor Insurance Broker · InFrame</title>
+<meta name="description" content="Insurance for electrical, HVAC, plumbing, concrete, flooring, painting and drywall contractors. We read the GC&rsquo;s contract against your policies.">
+<link rel="preload" href="../assets/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/hero-site-team.jpg" as="image" fetchpriority="high">
+<style>
+/* ============================================================
+   InFrame · paid landing page
+   Brand: InFrame Style Guidelines (Bright Scout, Nov 2026) via the
+   InFrame Risk Design System 2.0.
+   One family, one weight: Switzer Regular 400. Hierarchy comes from
+   size and colour, never bold. Iron is the primary action. Teal is the
+   focus ring only — it fails 4.5:1 and is never a button or body text.
+   Retired and never used here: navy #222F3E, amber #EFB921.
+   ============================================================ */
+@font-face{
+  font-family:"Switzer";
+  src:url("../assets/Switzer-Regular.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  /* brand */
+  --iron:#8C3014;--iron-700:#6E2510;--iron-900:#4A190B;
+  --teal:#698893;
+  --beige:#F7F6F4;--beige-200:#EDEBE7;--beige-300:#E3E0DA;
+  /* neutral */
+  --black:#1F1F1F;--white:#FFFFFF;
+  --grey-100:#DCDCDC;--grey-200:#D9D9D9;--grey-400:#838383;--grey-600:#606060;
+  --border-inverse:#3A3A3A;
+  /* semantic */
+  --text-primary:var(--black);--text-secondary:var(--grey-600);
+  --text-inverse:var(--white);--text-on-inverse:rgba(255,255,255,.86);
+  /* type — Switzer only, weight 400 only */
+  --font:"Switzer",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --t-h1:clamp(2.5rem,1.9rem + 2.9vw,4.25rem);
+  --t-h2:clamp(2.125rem,1.7rem + 1.9vw,3.25rem);
+  --t-h3:clamp(1.375rem,1.3rem + .4vw,1.5rem);
+  --t-lead:1.125rem;
+  --t-body:1rem;
+  --t-small:.875rem;
+  --t-label:.75rem;
+  --track-display:-.035em;--track-heading:-.02em;--track-label:.12em;
+  /* geometry — squared and architectural */
+  --r-control:2px;--r-card:4px;
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --maxw:1280px;
+  --band:clamp(4.5rem,9vw,7rem);
+  /* motion */
+  --ease:cubic-bezier(.2,0,0,1);--dur-fast:120ms;--dur-slow:600ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--white);color:var(--text-primary);
+  font-family:var(--font);font-size:var(--t-body);font-weight:400;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img,svg{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+::selection{background:#F1E3DE;color:var(--iron-900)}
+
+/* ---------- layout ---------- */
+.shell{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+.band{padding-block:var(--band)}
+.band--white{background:var(--white)}
+.band--beige{background:var(--beige)}
+.band--black{background:var(--black);color:var(--text-inverse)}
+.band--iron{background:var(--iron);color:var(--text-inverse)}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+h1{font-size:var(--t-h1);line-height:1.03;letter-spacing:var(--track-display)}
+h2{font-size:var(--t-h2);line-height:1.04;letter-spacing:var(--track-display)}
+h3{font-size:var(--t-h3);line-height:1.15;letter-spacing:var(--track-heading)}
+p{margin:0}
+.lead{font-size:var(--t-lead);line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.band--black .lead,.band--iron .lead{color:var(--text-on-inverse)}
+.small{font-size:var(--t-small);line-height:1.55;color:var(--text-secondary)}
+.band--black .small,.band--iron .small{color:var(--grey-200)}
+.measure{max-width:62ch}
+.eyebrow{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:var(--t-label);line-height:1;letter-spacing:var(--track-label);
+  text-transform:uppercase;color:var(--iron);margin:0 0 1.25rem;
+}
+.eyebrow::before{content:"";width:6px;height:6px;background:currentColor;flex:0 0 auto}
+.band--black .eyebrow{color:var(--teal)}
+.band--iron .eyebrow,.hero .eyebrow{color:var(--beige)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font:inherit;font-size:var(--t-body);line-height:1.2;
+  padding:1rem 1.625rem;border:1px solid transparent;border-radius:var(--r-control);
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
+}
+.btn svg{width:1em;height:1em;flex:0 0 auto;transition:transform var(--dur-fast) var(--ease)}
+.btn--primary{background:var(--iron);border-color:var(--iron);color:var(--white)}
+.btn--primary:hover{background:var(--iron-700);border-color:var(--iron-700)}
+.btn--primary:active{background:var(--iron-900);border-color:var(--iron-900)}
+.btn--primary:hover svg.arrow{transform:translateX(2px)}
+.btn--outline{background:transparent;border-color:var(--black);color:var(--black)}
+.btn--outline:hover{background:var(--beige-200)}
+.btn--on-dark{background:transparent;border-color:rgba(255,255,255,.5);color:var(--white)}
+.btn--on-dark:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn--light{background:var(--white);border-color:var(--white);color:var(--black)}
+.btn--light:hover{background:var(--beige-200);border-color:var(--beige-200)}
+.btn--sm{padding:.625rem 1.125rem;font-size:var(--t-small)}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.ctas--center{justify-content:center}
+
+/* ---------- skip link ---------- */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:300;
+  background:var(--iron);color:var(--white);
+  font-size:var(--t-small);padding:.75rem 1.25rem;
+}
+.skip:focus{left:0}
+
+/* ---------- header ---------- */
+.masthead{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--grey-100);
+}
+.masthead .shell{
+  min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.masthead__logo{display:inline-flex;line-height:0}
+.masthead__logo img{height:24px;width:auto}
+.masthead__right{display:flex;align-items:center;gap:1.25rem}
+.masthead__call{
+  display:inline-flex;align-items:center;gap:.5rem;
+  color:var(--text-primary);text-decoration:none;font-size:.9375rem;white-space:nowrap;
+}
+.masthead__call svg{width:16px;height:16px;color:var(--iron)}
+.masthead__call:hover{color:var(--iron)}
+@media (max-width:620px){.masthead__call span{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--black);color:var(--white);overflow:hidden}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero__scrim{position:absolute;inset:0;background:rgba(31,31,31,.66)}
+.hero__inner{
+  position:relative;
+  padding-block:clamp(3rem,6vw,5.5rem) clamp(6rem,10vw,9rem);
+  display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,3rem);align-items:start;
+}
+@media (min-width:1000px){
+  .hero__inner{
+    grid-template-columns:1.1fr .9fr;
+    grid-template-areas:"head form" "tail form";
+    column-gap:clamp(3rem,5vw,4.5rem);row-gap:1.75rem;
+  }
+  .hero__head{grid-area:head}
+  .hero__form{grid-area:form;align-self:start}
+  .hero__tail{grid-area:tail}
+}
+/* On a phone the form sits between the subhead and the call button, so the
+   first thing below the pitch is the thing we want them to do. */
+.hero__tail{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.hero__head{display:flex;flex-direction:column;gap:1.5rem;min-width:0}
+.hero h1{max-width:19ch}
+.hero .lead{color:var(--text-on-inverse);max-width:56ch}
+.hero__trust{
+  display:flex;align-items:center;gap:.625rem;
+  font-size:var(--t-small);color:var(--grey-200);
+}
+.hero__trust svg{width:18px;height:18px;color:var(--beige);flex:0 0 auto}
+.hero__shape{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(28px,4vw,54px);fill:var(--beige)}
+
+/* ---------- hero form card ---------- */
+.formcard{
+  background:var(--white);color:var(--text-primary);
+  border-radius:var(--r-card);padding:clamp(1.25rem,2vw,1.5rem);
+  scroll-margin-top:88px;
+}
+@media (min-width:1000px){.formcard{max-width:420px;margin-left:auto}}
+.formcard__title{font-size:1.25rem;line-height:1.2;letter-spacing:var(--track-heading)}
+.formcard__note{margin-top:.375rem;font-size:var(--t-small);color:var(--text-secondary)}
+.fillout-embed{width:100%;min-height:300px;margin-top:.875rem}
+
+/* ---------- qualification strip ---------- */
+.handle{padding-block:clamp(2.5rem,5vw,3.5rem)}
+.handle__grid{display:grid;gap:1.5rem clamp(1.5rem,4vw,3rem);grid-template-columns:1fr}
+@media (min-width:860px){.handle__grid{grid-template-columns:16rem 1fr}}
+.handle h2{font-size:var(--t-h3);letter-spacing:var(--track-heading);line-height:1.2}
+.handle__list{
+  list-style:none;margin:0;padding:0;
+  display:grid;gap:0 2rem;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));
+}
+.handle__list li{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.875rem 0;border-top:1px solid var(--beige-300);font-size:1.0625rem;
+}
+.handle__list svg{width:20px;height:20px;color:var(--iron);flex:0 0 auto}
+
+/* ---------- trades strip ---------- */
+.trades-band{padding-block:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--beige-300)}
+.trades__grid{display:grid;gap:1.5rem clamp(1.5rem,4vw,3rem);grid-template-columns:1fr}
+@media (min-width:860px){.trades__grid{grid-template-columns:16rem 1fr}}
+.trades-band h2{font-size:var(--t-h3);letter-spacing:var(--track-heading);line-height:1.2}
+.trades{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.625rem}
+.trades li{
+  border:1px solid var(--grey-100);background:var(--white);border-radius:var(--r-control);
+  padding:.5rem .875rem;font-size:var(--t-small);color:var(--text-secondary);
+}
+/* The trade the ad was for, when ?trade= names one of the approved seven. */
+.trades li[aria-current="true"]{
+  border-color:var(--iron);color:var(--iron);background:var(--white);
+}
+/* Hidden only while a recognised ?trade= is still being applied. */
+[data-trade-pending] .trade-noun,[data-trade-pending] .trade-phrase{visibility:hidden}
+
+/* ---------- client results / case studies ---------- */
+.proof__head{
+  display:grid;gap:1.5rem clamp(2rem,5vw,5rem);grid-template-columns:1fr;
+  align-items:end;margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+@media (min-width:900px){.proof__head{grid-template-columns:1.1fr .9fr}}
+.cases{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:760px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{
+  background:var(--white);border:1px solid var(--grey-100);border-radius:var(--r-card);
+  padding:1.5rem;display:flex;flex-direction:column;gap:1rem;
+}
+.case__tag{
+  display:inline-flex;align-self:flex-start;align-items:center;
+  font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:var(--iron);border:1px solid var(--beige-300);
+  padding:.3125rem .5rem;border-radius:var(--r-control);
+}
+.case__who{font-size:var(--t-small);color:var(--text-secondary)}
+.case h3{margin-top:-.25rem}
+@media (min-width:760px){
+  /* Six shared rows -- tag, company, headline, body, stat, link -- so the same
+     element starts on the same line in all three cards however the copy wraps.
+     Browsers without subgrid keep the flex column and the bottom-anchored stat. */
+  .cases{grid-template-rows:repeat(6,auto)}
+  @supports (grid-template-rows:subgrid){
+    .case{display:grid;grid-template-rows:subgrid;grid-row:1 / span 6;gap:1rem}
+    /* In a grid, align-self is the block axis, so the tag needs justify-self
+       to keep its border hugging the text instead of spanning the card. */
+    .case__tag{justify-self:start}
+    .case__link{justify-self:start}
+  }
+}
+.case__stat{
+  border-top:1px solid var(--beige-300);padding-top:1rem;margin-top:auto;
+  display:flex;flex-direction:column;gap:.25rem;
+}
+.case__num{
+  font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--iron);
+  font-variant-numeric:tabular-nums;
+}
+.case__cap{font-size:var(--t-small);color:var(--text-secondary);line-height:1.45}
+.case__link{
+  font-size:var(--t-small);color:var(--iron);text-decoration:underline;text-underline-offset:4px;
+  display:inline-flex;align-items:center;gap:.375rem;
+}
+.case__link:hover{color:var(--iron-700)}
+.case__link svg{width:14px;height:14px}
+.proof__quote{
+  margin-top:clamp(2rem,4vw,3rem);padding-left:1.25rem;border-left:2px solid var(--iron);
+  display:flex;flex-direction:column;gap:.75rem;max-width:56ch;
+}
+.proof__quote p{font-size:1.375rem;line-height:1.3;letter-spacing:var(--track-heading)}
+.proof__quote cite{font-style:normal;font-size:var(--t-small);color:var(--text-secondary)}
+/* Needs .proof__quote to outrank `.proof__quote p` on the font-size above. */
+.proof__quote .proof__frame{
+  font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:var(--iron);line-height:1.2;
+}
+
+/* ---------- question cards ---------- */
+.qgrid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:620px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.qgrid{grid-template-columns:repeat(4,1fr)}}
+.qcard{
+  background:var(--white);border:1px solid var(--grey-100);
+  border-radius:var(--r-card);padding:1.75rem;
+  display:flex;flex-direction:column;gap:.875rem;min-height:14rem;
+}
+.qcard__n{font-size:var(--t-small);color:var(--iron);font-variant-numeric:tabular-nums}
+.qcard p{margin-top:auto;font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+
+/* ---------- what changes (dark) ---------- */
+.changes{display:grid;gap:0 clamp(2rem,4vw,3rem);grid-template-columns:1fr}
+@media (min-width:720px){.changes{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.changes{grid-template-columns:repeat(3,1fr)}}
+.change{
+  display:flex;flex-direction:column;gap:.75rem;
+  padding:1.75rem 0 2.25rem;border-top:1px solid var(--border-inverse);
+}
+.change h3{font-size:1.3125rem}
+.change p{font-size:.9375rem;line-height:1.6;color:var(--grey-200)}
+
+/* ---------- three steps ---------- */
+.steps__head{
+  display:grid;gap:2rem clamp(2rem,5vw,5rem);grid-template-columns:1fr;
+  align-items:center;margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+@media (min-width:900px){.steps__head{grid-template-columns:1.1fr .9fr}}
+.steps__head img{width:100%;max-width:26rem;justify-self:end}
+.steps{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{
+  background:var(--white);border:1px solid var(--beige-300);border-radius:var(--r-card);
+  padding:1.75rem;display:flex;flex-direction:column;gap:1rem;
+}
+.step__n{
+  display:flex;align-items:baseline;gap:.5rem;color:var(--iron);
+}
+.step__n b{font-size:3rem;line-height:1;letter-spacing:-.04em;font-weight:400;font-variant-numeric:tabular-nums}
+.step__n span{font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase}
+.step__t{font-size:1.1875rem;line-height:1.35;letter-spacing:-.01em}
+.step p{font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+.steps__foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;
+  margin-top:clamp(2rem,4vw,2.5rem);
+}
+.steps__foot .note{display:inline-flex;align-items:center;gap:.5rem;font-size:.9375rem;color:var(--text-secondary)}
+.steps__foot .note svg{width:18px;height:18px;color:var(--iron)}
+
+/* ---------- licensed (iron) ---------- */
+.licensed{
+  display:grid;gap:clamp(2.5rem,5vw,3rem);grid-template-columns:1fr;align-items:center;
+}
+@media (min-width:900px){.licensed{grid-template-columns:1.2fr .8fr}}
+.licensed h2{font-size:clamp(1.875rem,1.5rem + 1.5vw,2.75rem)}
+.licensed .lead a{color:var(--white);text-underline-offset:4px}
+.licensed__mark{justify-self:center;width:min(100%,15rem)}
+.licensed__mark img{width:100%;opacity:.92}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:56rem;border-bottom:1px solid var(--beige-300)}
+.faq details{border-top:1px solid var(--beige-300)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:1.5rem;padding:1.375rem 0;
+  font-size:1.125rem;line-height:1.35;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";flex:0 0 auto;width:16px;height:16px;position:relative;
+  background:
+    linear-gradient(var(--iron),var(--iron)) center/100% 2px no-repeat,
+    linear-gradient(var(--iron),var(--iron)) center/2px 100% no-repeat;
+  transition:transform var(--dur-fast) var(--ease);
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--iron)}
+.faq .a{padding:0 3rem 1.5rem 0;font-size:var(--t-body);line-height:1.65;color:var(--text-secondary);max-width:68ch}
+
+/* ---------- accordion on the black band ----------
+   Iron on #1F1F1F is only 2.0:1, so the numerals and the plus sign go light
+   here rather than brand red. */
+.faq--dark{border-bottom-color:var(--border-inverse)}
+.faq--dark details{border-top-color:var(--border-inverse)}
+.faq--dark summary{color:var(--white)}
+.faq--dark summary:hover{color:var(--grey-100)}
+.faq--dark summary::after{
+  background:
+    linear-gradient(var(--white),var(--white)) center/100% 2px no-repeat,
+    linear-gradient(var(--white),var(--white)) center/2px 100% no-repeat;
+}
+.faq--dark .a{color:var(--grey-200)}
+.work summary{gap:1rem}
+.work summary>span:last-of-type{flex:1 1 auto}
+.work__n{
+  /* grey-400 on the black band is 4.35:1, just under AA for text this size. */
+  flex:0 0 auto;font-size:var(--t-small);color:var(--grey-200);
+  font-variant-numeric:tabular-nums;min-width:2.25rem;
+}
+.work .a{padding-left:3.25rem}
+@media (max-width:520px){.work .a{padding-left:0}}
+.lead__link{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.lead__link:hover{color:var(--iron)}
+
+/* ---------- closing ---------- */
+.closing{position:relative;background:var(--black);color:var(--white);overflow:hidden}
+.closing__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.closing__scrim{position:absolute;inset:0;background:rgba(31,31,31,.62)}
+.closing__shape{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(28px,4vw,54px);transform:scaleY(-1);fill:var(--white)}
+.closing__inner{
+  position:relative;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:1.25rem;
+  padding-block:clamp(5.5rem,10vw,8.5rem) clamp(3.5rem,6vw,5rem);
+}
+.closing h2{max-width:20ch}
+.closing .lead{color:var(--text-on-inverse)}
+.closing .small{color:var(--grey-200)}
+.closing__wordmark{position:relative;overflow:hidden;aspect-ratio:3952/790}
+.closing__wordmark img{display:block;width:100%;height:auto}
+
+/* ---------- footer ---------- */
+.foot{background:var(--black);color:var(--grey-200)}
+.foot .shell{padding-block:clamp(3rem,5vw,3.5rem) clamp(4.5rem,8vw,6rem);display:flex;flex-direction:column;gap:1.75rem}
+.foot__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.foot__top img{height:24px;width:auto}
+.foot__nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:var(--t-small)}
+.foot__nav a{color:var(--white);text-decoration:none}
+.foot__nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot__id{font-size:.8125rem;color:var(--white);padding-top:1.5rem;border-top:1px solid var(--border-inverse)}
+.foot__id a{color:var(--white)}
+.foot__legal{display:flex;flex-direction:column;gap:.75rem;font-size:var(--t-label);line-height:1.6;color:var(--grey-400);max-width:62rem}
+
+/* ---------- sticky mobile bar ---------- */
+.mobilebar{
+  position:fixed;left:0;right:0;bottom:0;z-index:200;
+  display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.625rem calc(.625rem + env(safe-area-inset-right)) calc(.625rem + env(safe-area-inset-bottom)) calc(.625rem + env(safe-area-inset-left));
+  background:var(--white);border-top:1px solid var(--grey-100);
+  transition:transform var(--dur-slow) var(--ease);
+}
+.mobilebar .btn{width:100%;padding-block:.875rem}
+.mobilebar.is-hidden{transform:translateY(110%)}
+@media (min-width:761px){.mobilebar{display:none}}
+@media (max-width:760px){body{padding-bottom:5rem}}
+
+/* ---------- scroll reveal (enhancement only) ---------- */
+.js-reveal [data-reveal]{opacity:0;transform:translateY(12px)}
+.js-reveal [data-reveal].is-in{
+  opacity:1;transform:none;
+  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
+}
+@media (prefers-reduced-motion:reduce){
+  .js-reveal [data-reveal]{opacity:1;transform:none;transition:none}
+}
+</style>
+<script>
+/* ===== APPROVED ALLOWLIST · COMPLIANCE APPROVAL REQUIRED TO EDIT =====
+   One page, seven trades, matching the ad groups. The ?trade= value is
+   never written to the page. It only selects one of the approved entries
+   below, so no visitor-supplied text can reach the DOM of a licensed
+   brokerage's page. Anything unrecognised falls through to the default
+   already in the markup, "specialty trade contractors".
+
+   noun    the trade name inside the H1, "A construction insurance
+           broker for <noun>."
+   phrase  the trade phrase inside "commercial <phrase> contractors"
+   label   the matching chip in the trades strip, highlighted
+   title   the document title, worded as that ad group's keyword        */
+window.IFR_TRADES = {
+  electrical: { key:"electrical", noun:"electrical contractors",           phrase:"electrical",           label:"Electrical",         title:"Electrical Contractor Insurance" },
+  hvac:       { key:"hvac",       noun:"HVAC and mechanical contractors",  phrase:"HVAC and mechanical",  label:"HVAC & Mechanical",  title:"HVAC and Mechanical Contractor Insurance" },
+  plumbing:   { key:"plumbing",   noun:"plumbing contractors",             phrase:"plumbing",             label:"Plumbing",           title:"Plumbing Contractor Insurance" },
+  concrete:   { key:"concrete",   noun:"concrete and masonry contractors", phrase:"concrete and masonry", label:"Concrete & Masonry", title:"Concrete and Masonry Contractor Insurance" },
+  flooring:   { key:"flooring",   noun:"flooring contractors",             phrase:"flooring",             label:"Flooring",           title:"Flooring Contractor Insurance" },
+  painting:   { key:"painting",   noun:"painting contractors",             phrase:"painting",             label:"Painting",           title:"Painting Contractor Insurance" },
+  drywall:    { key:"drywall",    noun:"drywall contractors",              phrase:"drywall",              label:"Drywall",            title:"Drywall Contractor Insurance" }
+};
+/* Spellings an ad or a hand-built URL may use for the same seven. */
+window.IFR_ALIAS = {
+  mechanical:"hvac", hvacmechanical:"hvac", airconditioning:"hvac", hvacr:"hvac",
+  electric:"electrical", masonry:"concrete", concretemasonry:"concrete",
+  tile:"flooring", flooringtile:"flooring", paint:"painting",
+  interiorfinish:"drywall", finish:"drywall", finishes:"drywall"
+};
+(function () {
+  var entry = null;
+  try {
+    var raw = new URLSearchParams(window.location.search).get("trade");
+    if (typeof raw === "string") {
+      var k = raw.toLowerCase().replace(/[^a-z]+/g, "");
+      if (Object.prototype.hasOwnProperty.call(window.IFR_ALIAS, k)) { k = window.IFR_ALIAS[k]; }
+      if (Object.prototype.hasOwnProperty.call(window.IFR_TRADES, k)) { entry = window.IFR_TRADES[k]; }
+    }
+  } catch (e) { entry = null; }
+  window.IFR_TRADE = entry;
+  /* Hide the two swapped spans until the swap lands, so a recognised
+     trade never shows the default first. */
+  if (entry) { document.documentElement.setAttribute("data-trade-pending", ""); }
+})();
+</script>
+</head>
+<body>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5PCQ4CBV');</script>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PCQ4CBV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons used inline, Lucide 0.454.0 paths: phone, shield-check, arrow-right,
+     arrow-up-right, clock, plus. Functional only, never decorative. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<g id="i-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-arrow"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-ext"><path d="M7 7h10v10M7 17 17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-clock"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-check"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs></svg>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="masthead__logo" href="https://www.inframerisk.com" aria-label="InFrame home">
+      <img src="../assets/inframe-logotype-black.svg" alt="InFrame" width="120" height="24">
+    </a>
+    <div class="masthead__right">
+      <a class="masthead__call" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="header" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>(866) 811-1207</span>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="header">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <img class="hero__img" src="../assets/hero-site-team.jpg" alt="" fetchpriority="high" width="1600" height="1067">
+  <div class="hero__scrim"></div>
+  <div class="shell hero__inner">
+    <div class="hero__head">
+      <p class="eyebrow">Specialty trade contractor insurance</p>
+      <h1>A construction insurance broker for <span class="trade-noun">specialty trade contractors</span>.</h1>
+      <p class="lead">InFrame is a specialist broker for commercial <span class="trade-phrase">specialty trade</span> contractors. We read the contract the general contractor hands you against the policies behind your certificates, so a gap never becomes the reason a job waits or a payment stalls.</p>
+    </div>
+
+    <div class="hero__form" id="request">
+      <div class="formcard">
+        <h2 class="formcard__title">Get a quote</h2>
+        <p class="formcard__note">Takes 30 seconds. We&rsquo;ll follow up the same business day.</p>
+        <div class="fillout-embed"
+             data-fillout-id="fkqNiqeJmsus"
+             data-fillout-embed-type="standard"
+             data-fillout-inherit-parameters
+             data-fillout-dynamic-resize></div>
+      </div>
+    </div>
+
+    <div class="hero__tail">
+      <div class="ctas">
+        <a class="btn btn--primary" href="#request"
+           data-cta="cta_click" data-cta-id="get_quote" data-cta-location="hero">
+          Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--on-dark" href="tel:+18668111207"
+           data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="hero" data-cta-type="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+        </a>
+      </div>
+      <p class="hero__trust">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+        Licensed in all 50 states and DC · InFrame Insurance Services LLC
+      </p>
+    </div>
+  </div>
+  <svg class="hero__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,100 L0,0 L45.21,0 L45.21,22.64 L68.95,22.64 L68.95,55.25 L82.10,55.25 L82.10,37.86 L100,37.86 L100,100 Z"/></svg>
+</section>
+
+<!-- ============ WHAT WE HANDLE ============ -->
+<section class="band--beige handle">
+  <div class="shell handle__grid">
+    <h2>What we handle</h2>
+    <ul class="handle__list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>General liability</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Commercial auto</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Excess and umbrella</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Workers&rsquo; compensation</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Builder&rsquo;s risk</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Professional liability</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Certificates and compliance</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Contract review</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TRADES ============ -->
+<section class="band--beige trades-band">
+  <div class="shell trades__grid">
+    <h2>Trades we place</h2>
+    <ul class="trades" data-reveal>
+      <li data-trade="electrical">Electrical</li>
+      <li data-trade="hvac">HVAC &amp; Mechanical</li>
+      <li data-trade="plumbing">Plumbing</li>
+      <li data-trade="concrete">Concrete &amp; Masonry</li>
+      <li data-trade="flooring">Flooring</li>
+      <li data-trade="painting">Painting</li>
+      <li data-trade="drywall">Drywall</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CLIENT RESULTS ============ -->
+<section class="band band--white">
+  <div class="shell">
+    <div class="proof__head" data-reveal>
+      <div>
+        <p class="eyebrow">Client results</p>
+        <h2>What changes in the first weeks, not the first year.</h2>
+      </div>
+      <p class="lead">Three contractors who moved their programs to InFrame, including a flooring subcontractor working under 39 builders. <a class="lead__link" href="https://www.inframerisk.com/case-studies" target="_blank" rel="noopener" data-cta="cta_click" data-cta-id="all_case_studies" data-cta-location="client_results">See all our case studies.</a></p>
+    </div>
+
+    <div class="cases">
+      <article class="case" data-reveal>
+        <span class="case__tag">Flooring subcontractor</span>
+        <p class="case__who">Leonard&rsquo;s Services · Anaheim, CA</p>
+        <h3>Certificates that keep payments moving.</h3>
+        <p class="small">Builders hold payment without a current certificate on file. InFrame consolidated six policies and built master templates for 39 builders and partners.</p>
+        <div class="case__stat">
+          <span class="case__num">178</span>
+          <span class="case__cap">Certificates issued since renewal</span>
+        </div>
+        <a class="case__link" href="https://www.inframerisk.com/case-studies/leonards-services"
+           data-cta="cta_click" data-cta-id="case_leonards" data-cta-location="client_results">
+          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+      </article>
+
+            <article class="case" data-reveal>
+        <span class="case__tag">Landscaping</span>
+        <p class="case__who">DHR Construction · American Canyon, CA</p>
+        <h3>Switched brokers a week before renewal.</h3>
+        <p class="small">Four years of renewal quotes arriving in the final 10 days. InFrame took over and bound all five core lines, with workers&rsquo; compensation 17% lower.</p>
+        <div class="case__stat">
+          <span class="case__num">5 days</span>
+          <span class="case__cap">From broker change to a bound program</span>
+        </div>
+        <a class="case__link" href="https://www.inframerisk.com/case-studies/dhr-construction"
+           data-cta="cta_click" data-cta-id="case_dhr" data-cta-location="client_results">
+          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+      </article>
+
+            <article class="case" data-reveal>
+        <span class="case__tag">Home builder</span>
+        <p class="case__who">Kiely Properties · Wentzville, MO</p>
+        <h3>Builder&rsquo;s risk bound the day they called.</h3>
+        <p class="small">A construction loan was closing and builder&rsquo;s risk was the bank&rsquo;s last condition. One call became a complete submission, and the loan closed on time.</p>
+        <div class="case__stat">
+          <span class="case__num">12 min</span>
+          <span class="case__cap">One call, quoted and bound that day</span>
+        </div>
+        <a class="case__link" href="https://www.inframerisk.com/case-studies/kiely-properties"
+           data-cta="cta_click" data-cta-id="case_kiely" data-cta-location="client_results">
+          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <blockquote class="proof__quote" data-reveal>
+      <p class="proof__frame">Why DHR left their last broker</p>
+      <p>&ldquo;It feels like we were an afterthought.&rdquo;</p>
+      <cite>Aaron Kappe, Operations, DHR Construction</cite>
+    </blockquote>
+
+    <div class="ctas" style="margin-top:clamp(2rem,4vw,2.75rem)" data-reveal>
+      <a class="btn btn--primary" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="client_results">
+        Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--outline" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="client_results" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE FOUR QUESTIONS ============ -->
+<section class="band band--beige">
+  <div class="shell">
+    <div class="proof__head" data-reveal>
+      <div>
+        <p class="eyebrow">What&rsquo;s at stake</p>
+        <h2>Your broker should always understand the business behind the policy.</h2>
+      </div>
+      <p class="lead">Insurance affects operations and finance, yet for most mid-market contractors it is still handled as a transaction. Without a broker who understands how you operate, work gets held up or lost.</p>
+    </div>
+    <div class="qgrid">
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">01</span>
+        <h3>Can I bid this job?</h3>
+        <p>The insurance requirements sit in the bid documents. Finding out your limits or endorsements fall short should not happen after you win.</p>
+      </div>
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">02</span>
+        <h3>Can I get on site?</h3>
+        <p>Certificates and additional insured wording have to clear before you mobilize. Paperwork should not be what keeps your crew at the gate.</p>
+      </div>
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">03</span>
+        <h3>Am I covered when things go wrong?</h3>
+        <p>Having insurance does not always mean your business is protected when things go wrong.</p>
+      </div>
+      <div class="qcard" data-reveal>
+        <span class="qcard__n">04</span>
+        <h3>Can I get paid?</h3>
+        <p>General contractors pay on fixed cycles and expect a current certificate on file. One lapsed certificate can hold a whole payment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT CHANGES ============ -->
+<section class="band band--black">
+  <div class="shell">
+    <div style="max-width:52rem;margin-bottom:clamp(2.5rem,5vw,4rem)" data-reveal>
+      <p class="eyebrow">How we work together</p>
+      <h2>How your business operates shapes every insurance and risk decision we make.</h2>
+      <p class="lead" style="margin-top:1.25rem">We learn how your business works, use that to find and compare coverage options, and stay involved as risks and opportunities change. Our technology keeps everything connected and surfaces what matters, while specialists interpret it and help you decide what to do next.</p>
+    </div>
+    <div class="faq faq--dark work" data-reveal>
+      <details open>
+        <summary><span class="work__n">01</span><span>Show up prepared</span></summary>
+        <p class="a">We use internal and external sources to get a deep understanding of your operations, the businesses you contract with and your market before we start.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">02</span><span>Move fast on intake</span></summary>
+        <p class="a">We make onboarding easy, using automation and moving fast to obtain what we need with minimal disruption.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">03</span><span>Shop your program</span></summary>
+        <p class="a">We use deep relationships across insurance markets to compare coverage options and to develop the ideal program for you.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">04</span><span>Present it clearly</span></summary>
+        <p class="a">We take pride in our proposals. We show our work and explain coverage options simply and clearly to inform the right decisions.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">05</span><span>Stay involved</span></summary>
+        <p class="a">We track and analyze your contracts, requirements and coverage continuously, with our technology and specialists flagging what needs attention.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">06</span><span>Renew early, grow further</span></summary>
+        <p class="a">We start working on renewals early, informed by market monitoring and our quarterly meetings, so each year&rsquo;s program is stronger than the last.</p>
+      </details>
+    </div>
+
+    <div class="ctas" style="margin-top:clamp(1.5rem,3vw,2rem)" data-reveal>
+      <a class="btn btn--light" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="what_changes">
+        Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--on-dark" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="what_changes" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THREE STEPS ============ -->
+<section class="band band--beige">
+  <div class="shell">
+    <div class="steps__head">
+      <div data-reveal>
+        <p class="eyebrow">How it starts</p>
+        <h2>Three steps. No commitment until you&rsquo;ve seen the work.</h2>
+      </div>
+      <img src="../assets/sketch-documents.webp" alt="" loading="lazy" decoding="async" width="900" height="624">
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <div class="step__n"><span>Step</span><b>01</b></div>
+        <p class="step__t">Send us your contracts, your subcontracts from one project, and your current policies.</p>
+        <p>Whatever you have. We do not need it organized.</p>
+      </div>
+      <div class="step" data-reveal>
+        <div class="step__n"><span>Step</span><b>02</b></div>
+        <p class="step__t">We read both, against each other.</p>
+        <p>Line by line: what your contracts require and what your policies actually deliver.</p>
+      </div>
+      <div class="step" data-reveal>
+        <div class="step__n"><span>Step</span><b>03</b></div>
+        <p class="step__t">You get a written picture.</p>
+        <p>Where the two diverge, what it exposes, and what it would take to close it.</p>
+      </div>
+    </div>
+    <div class="steps__foot" data-reveal>
+      <span class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>Most reviews come back within three business days.</span>
+      <div class="ctas">
+        <a class="btn btn--primary" href="#request"
+           data-cta="cta_click" data-cta-id="get_quote" data-cta-location="how_it_works">
+          Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--outline" href="tel:+18668111207"
+           data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="how_it_works" data-cta-type="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LICENSED ============ -->
+<section class="band band--iron">
+  <div class="shell licensed">
+    <div data-reveal>
+      <p class="eyebrow">Licensed in 50 states and DC</p>
+      <h2>InFrame Insurance Services LLC is a national licensed insurance brokerage.</h2>
+      <p class="lead" style="margin-top:1.25rem">NPN 22200284 · CA license 6019212 ·
+        <a href="https://www.inframerisk.com/#licenses">See our licenses</a>
+      </p>
+      <div class="ctas" style="margin-top:2rem">
+        <a class="btn btn--light" href="#request"
+           data-cta="cta_click" data-cta-id="get_quote" data-cta-location="licensing">
+          Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--on-dark" href="tel:+18668111207"
+           data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="licensing" data-cta-type="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+        </a>
+      </div>
+    </div>
+    <div class="licensed__mark" aria-hidden="true">
+      <img src="../assets/inframe-logomark-white.svg" alt="" loading="lazy" width="240" height="240">
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band band--white">
+  <div class="shell">
+    <div style="margin-bottom:clamp(2rem,4vw,3rem)" data-reveal>
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions about working with InFrame</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What does InFrame do?</summary>
+        <p class="a">InFrame is a construction and real estate insurance broker. We place and service insurance programs for mid-market specialty trade contractors, and we read the contracts, leases and policies behind every certificate so you know exactly what you have agreed to carry.</p>
+      </details>
+      <details>
+        <summary>What does a construction insurance broker do?</summary>
+        <p class="a">A construction insurance broker represents your business, not an insurance company. They assess your risk, take your program to multiple carriers, negotiate coverage and price, and service the account all year: certificates, endorsements, audits and claims. A specialist broker also reviews the contracts that drive your insurance requirements.</p>
+      </details>
+      <details>
+        <summary>How is InFrame different from a traditional insurance broker?</summary>
+        <p class="a">Most brokers focus on the renewal and treat certificates as paperwork. We start with how your business actually operates, including your contracts, subs, tenants and entities, and build your program around that. Compliance tracking runs all year, and a licensed advisor checks the work.</p>
+      </details>
+      <details>
+        <summary>What insurance do general contractors require from subcontractors?</summary>
+        <p class="a">Most subcontract agreements call for commercial general liability, commercial auto, workers&rsquo; compensation and an excess or umbrella layer, with the general contractor and the owner named as additional insureds on a primary and non-contributory basis, plus a waiver of subrogation. Limits and required endorsements vary by contract and by project, which is why the requirement should be read against your actual policy before you sign, not after a certificate is rejected.</p>
+      </details>
+      <details>
+        <summary>Why isn&rsquo;t a certificate of insurance enough?</summary>
+        <p class="a">A certificate of insurance is a one-page summary of coverage on the day it was issued. It doesn&rsquo;t show exclusions, can&rsquo;t confirm required endorsements are on the policy, and doesn&rsquo;t change the policy. The gaps that cause claim problems usually sit in the policy itself or in a mismatch with the contract.</p>
+      </details>
+      <details>
+        <summary>Is InFrame an insurance broker or a software company?</summary>
+        <p class="a">A licensed insurance broker first. Our construction risk management platform is how we deliver the service: it collects and reviews contracts, certificates and policies so problems surface before a claim does. You work with experienced construction insurance advisors, and the technology does the reading.</p>
+      </details>
+      <details>
+        <summary>When is the right time to switch insurance brokers?</summary>
+        <p class="a">Four to six months before renewal is ideal, since complex programs take time to underwrite. If a claim, a compliance miss or a premium spike has you questioning your current setup, you don&rsquo;t have to wait: a broker of record letter can move servicing to InFrame mid-term without canceling your policies.</p>
+      </details>
+      <details>
+        <summary>Is InFrame a fit for our company?</summary>
+        <p class="a">We work with mid-market commercial trade contractors: electrical, HVAC and mechanical, plumbing, concrete and masonry, flooring, painting and drywall, among others. Typically companies running enough concurrent jobs that certificates and contract requirements have become real operating risk, and not so large that they are a national broker&rsquo;s priority account.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <img class="closing__img" src="../assets/cta-workers.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1067">
+  <div class="closing__scrim"></div>
+  <svg class="closing__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,100 L0,0 L42.67,0 L42.67,29.50 L61.86,29.50 L61.86,75.46 L82.25,75.46 L82.25,50.65 L99.97,50.65 L100,100 Z"/></svg>
+  <div class="shell closing__inner">
+    <h2>See what a specialist notices about your business.</h2>
+    <p class="lead">Send us what you have. We will tell you what we see.</p>
+    <div class="ctas ctas--center" style="margin-top:.5rem">
+      <a class="btn btn--primary" href="#request"
+         data-cta="cta_click" data-cta-id="get_quote" data-cta-location="closing">
+        Get a quote <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn--on-dark" href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="closing" data-cta-type="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call (866) 811-1207
+      </a>
+    </div>
+    <p class="small">Licensed in all 50 states and DC · InFrame Insurance Services LLC</p>
+  </div>
+  <div class="shell closing__wordmark" aria-hidden="true">
+    <img src="../assets/inframe-logotype-white.svg" alt="" loading="lazy" width="3952" height="1000">
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot__top">
+      <a href="https://www.inframerisk.com" aria-label="InFrame home">
+        <img src="../assets/inframe-logotype-white.svg" alt="InFrame" width="120" height="24" loading="lazy">
+      </a>
+      <nav class="foot__nav">
+        <a href="https://www.inframerisk.com/privacy">Privacy</a>
+        <a href="https://www.inframerisk.com/terms">Terms</a>
+        <a href="https://www.inframerisk.com/#licenses">Licenses</a>
+        <a href="https://trust.inframerisk.com/">Trust Center</a>
+      </nav>
+    </div>
+    <p class="foot__id">InFrame Insurance Services LLC · Licensed in all 50 states and DC · NPN 22200284 · CA license: 6019212 ·
+      <a href="tel:+18668111207"
+         data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="footer" data-cta-type="phone">(866) 811-1207</a>
+    </p>
+    <div class="foot__legal">
+      <p>InFrame Insurance Services LLC (&ldquo;InFrame&rdquo;) is a licensed insurance agency and is licensed in all 50 states and the District of Columbia. InFrame is not an insurance company, does not underwrite insurance, and does not make coverage, claim, or underwriting determinations. All insurance coverage is subject to the terms, conditions, limitations, exclusions, and underwriting requirements of the applicable policy and insurer. The availability of any insurance product, quote, or coverage is not guaranteed.</p>
+      <p>The information provided on this website, through our platform, or in connection with our services is for general informational and business purposes only and does not constitute legal, tax, financial, or other professional advice. Risk mitigation tools, recommendations, assessments, and related services are designed to help users identify and manage potential risks, but they do not eliminate risk, guarantee compliance, prevent losses, or ensure that insurance coverage will apply to any particular claim or circumstance.</p>
+      <p>InFrame receives compensation from insurers based on the premiums for the insurance policies it sells. Additional information is available upon request.</p>
+      <p>&copy; 2026 InFrame Risk Inc. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar is-hidden">
+  <a class="btn btn--primary" href="tel:+18668111207"
+     data-cta="cta_click" data-cta-id="call_advisor" data-cta-location="mobile_bar" data-cta-type="phone">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call now
+  </a>
+  <a class="btn btn--outline" href="#request"
+     data-cta="cta_click" data-cta-id="get_quote" data-cta-location="mobile_bar">Get a quote</a>
+</div>
+
+<script>
+/* Put attribution in the query string so Fillout's inherit-parameters
+   carries it onto the submission. Runs before the embed script loads.
+
+   1. Name the landing page as `page`.
+   2. Keep the Google click id and UTMs for 90 days. Fillout only reads
+      the URL, so a visitor who clicks an ad and comes back later would
+      otherwise arrive with none of them. Values in the URL always win and
+      refresh the saved copy; saved values are only added when missing. */
+(function () {
+  try {
+    var KEYS = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium",
+                "utm_campaign", "utm_term", "utm_content"];
+    var MAX_AGE = 90 * 24 * 60 * 60;
+    var url = new URL(window.location.href);
+    var changed = false;
+
+    var path = url.pathname.replace(/\/+$/, "");
+    var slug = path.split("/").pop();
+    if (!slug || slug === "index.html") { slug = "home"; }
+    if (!url.searchParams.get("page")) {
+      url.searchParams.set("page", slug);
+      changed = true;
+    }
+
+    var domain = /(^|\.)inframerisk\.com$/.test(url.hostname) ? ";domain=.inframerisk.com" : "";
+    function save(k, v) {
+      document.cookie = "ifr_" + k + "=" + encodeURIComponent(v) +
+        ";max-age=" + MAX_AGE + ";path=/" + domain + ";SameSite=Lax" +
+        (url.protocol === "https:" ? ";Secure" : "");
+    }
+    function saved(k) {
+      var m = document.cookie.match(new RegExp("(?:^|; )ifr_" + k + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    }
+
+    /* A fresh ad click replaces the whole saved set, so a new campaign's
+       UTMs never mix with an old click id. */
+    var fresh = KEYS.some(function (k) { return url.searchParams.get(k); });
+    KEYS.forEach(function (k) {
+      var v = url.searchParams.get(k);
+      if (fresh) {
+        if (v) { save(k, v); } else { save(k, ""); }
+      } else {
+        var s = saved(k);
+        if (s) { url.searchParams.set(k, s); changed = true; }
+      }
+    });
+
+    if (changed) { window.history.replaceState(null, "", url.toString()); }
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* Tag Manager events. Additive: nothing here replaces an existing
+   trigger, and every tel: href is unchanged so the call trigger
+   configured inside the container keeps matching.
+   Events pushed: cta_click, form_view, form_start. */
+(function () {
+  var dl = window.dataLayer = window.dataLayer || [];
+  var sent = {};
+
+  function push(event, el) {
+    dl.push({
+      event: event,
+      cta_id: el ? (el.getAttribute("data-cta-id") || "") : "",
+      cta_location: el ? (el.getAttribute("data-cta-location") || "") : "",
+      cta_type: el ? (el.getAttribute("data-cta-type") || "") : "",
+      cta_text: el ? el.textContent.trim().slice(0, 80) : "",
+      page_variant: document.documentElement.getAttribute("data-variant") || ""
+    });
+  }
+
+  /* Capture phase, so a click still reports even if something else
+     stops the event on its way back up. */
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-cta]") : null;
+    if (el) { push(el.getAttribute("data-cta"), el); }
+  }, true);
+
+  var form = document.getElementById("request");
+  if (!form) { return; }
+
+  /* form_view: the hero form card has been at least a tenth on screen. */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting && !sent.form_view) {
+          sent.form_view = true;
+          push("form_view", form);
+          io.disconnect();
+        }
+      }
+    }, { threshold: 0.1 });
+    io.observe(form);
+  } else {
+    sent.form_view = true;
+    push("form_view", form);
+  }
+
+  /* form_start: Fillout renders in a cross-origin iframe, so keystrokes
+     inside it are not readable from this page. What is observable is the
+     window losing focus to that iframe, which only happens once the
+     visitor has clicked or tabbed into the form. Fires at most once. */
+  window.addEventListener("blur", function () {
+    if (sent.form_start) { return; }
+    var active = document.activeElement;
+    if (active && active.tagName === "IFRAME" && form.contains(active)) {
+      sent.form_start = true;
+      push("form_start", form);
+    }
+  });
+})();
+</script>
+
+<script>
+/* Sticky mobile bar: hide it while the hero form is on screen, show it
+   once the visitor has scrolled past. Without IntersectionObserver the
+   bar simply stays visible. */
+(function () {
+  var bar = document.querySelector(".mobilebar");
+  var form = document.getElementById("request");
+  if (!bar) { return; }
+  if (!form || !("IntersectionObserver" in window)) {
+    bar.classList.remove("is-hidden");
+    return;
+  }
+  new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      bar.classList.toggle("is-hidden", entries[i].isIntersecting);
+    }
+  }, { threshold: 0.12 }).observe(form);
+})();
+</script>
+
+<script>
+/* Scroll reveal: fade + 12px rise, 600ms, brand easing. Purely an
+   enhancement — the class that hides elements is only added when the
+   observer exists, so without JS every section is visible at rest.
+   Reduced motion shows everything with no transition. */
+(function () {
+  var els = document.querySelectorAll("[data-reveal]");
+  if (!els.length || !("IntersectionObserver" in window)) { return; }
+  document.documentElement.classList.add("js-reveal");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e, i) {
+      if (!e.isIntersecting) { return; }
+      var d = Math.min(i, 4) * 60;
+      setTimeout(function () { e.target.classList.add("is-in"); }, d);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+  /* Failsafe: if anything goes wrong, show everything after 3s. */
+  setTimeout(function () {
+    document.querySelectorAll("[data-reveal]:not(.is-in)").forEach(function (el) {
+      el.classList.add("is-in");
+    });
+  }, 3000);
+})();
+</script>
+
+<script>
+/* Applies the entry the head script selected. textContent on elements
+   that already exist, with values from the allowlist, never from the URL. */
+(function () {
+  var entry = window.IFR_TRADE;
+  var root = document.documentElement;
+  function done() { root.removeAttribute("data-trade-pending"); }
+  if (!entry) { done(); return; }
+  function apply() {
+    try {
+      var noun = document.querySelector(".trade-noun");
+      if (noun) { noun.textContent = entry.noun; }
+      var phrases = document.querySelectorAll(".trade-phrase");
+      for (var i = 0; i < phrases.length; i++) { phrases[i].textContent = entry.phrase; }
+      var items = document.querySelectorAll(".trades li");
+      for (var j = 0; j < items.length; j++) {
+        if (items[j].getAttribute("data-trade") === entry.key) { items[j].setAttribute("aria-current", "true"); }
+      }
+      document.title = entry.title + " \u00b7 InFrame";
+    } catch (e) {
+    } finally { done(); }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", apply);
+  } else { apply(); }
+  /* Never leave the hero invisible if anything above throws. */
+  setTimeout(done, 3000);
+})();
+</script>
+<script src="https://server.fillout.com/embed/v1/"></script>
+</body>
+</html>
