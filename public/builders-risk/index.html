@@ -211,59 +211,35 @@ p{margin:0}
   align-items:end;margin-bottom:clamp(2.5rem,5vw,3.5rem);
 }
 @media (min-width:900px){.proof__head{grid-template-columns:1.1fr .9fr}}
-.cases{display:grid;gap:1rem;grid-template-columns:1fr}
-@media (min-width:760px){.cases{grid-template-columns:repeat(3,1fr)}}
-.case{
-  background:var(--white);border:1px solid var(--grey-100);border-radius:var(--r-card);
-  padding:1.5rem;display:flex;flex-direction:column;gap:1rem;
+/* The situation, as chips, then the outcome as a stat row. */
+.tagrow{
+  list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;
+  margin:0 0 clamp(1.75rem,3vw,2.25rem);
 }
-.case__tag{
-  display:inline-flex;align-self:flex-start;align-items:center;
+.tagrow li{
   font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase;
   color:var(--iron);border:1px solid var(--beige-300);
   padding:.3125rem .5rem;border-radius:var(--r-control);
 }
-.case__who{font-size:var(--t-small);color:var(--text-secondary)}
-.case h3{margin-top:-.25rem}
-@media (min-width:760px){
-  /* Six shared rows -- tag, company, headline, body, stat, link -- so the same
-     element starts on the same line in all three cards however the copy wraps.
-     Browsers without subgrid keep the flex column and the bottom-anchored stat. */
-  .cases{grid-template-rows:repeat(6,auto)}
-  @supports (grid-template-rows:subgrid){
-    .case{display:grid;grid-template-rows:subgrid;grid-row:1 / span 6;gap:1rem}
-    /* In a grid, align-self is the block axis, so the tag needs justify-self
-       to keep its border hugging the text instead of spanning the card. */
-    .case__tag{justify-self:start}
-    .case__link{justify-self:start}
-  }
+.stats{display:grid;gap:1.75rem 1.5rem;grid-template-columns:1fr}
+@media (min-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{
+  border-top:2px solid var(--iron);padding-top:1rem;
+  display:flex;flex-direction:column;gap:.5rem;
 }
-.case__stat{
-  border-top:1px solid var(--beige-300);padding-top:1rem;margin-top:auto;
-  display:flex;flex-direction:column;gap:.25rem;
+.stat__num{
+  font-size:clamp(1.875rem,3.2vw,2.5rem);line-height:1;letter-spacing:-.04em;
+  color:var(--iron);font-variant-numeric:tabular-nums;
 }
-.case__num{
-  font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--iron);
-  font-variant-numeric:tabular-nums;
-}
-.case__cap{font-size:var(--t-small);color:var(--text-secondary);line-height:1.45}
-.case__link{
+.stat__cap{font-size:var(--t-small);color:var(--text-secondary);line-height:1.45}
+.stats__more{margin-top:clamp(1.75rem,3vw,2.25rem)}
+.stats__more a{
   font-size:var(--t-small);color:var(--iron);text-decoration:underline;text-underline-offset:4px;
   display:inline-flex;align-items:center;gap:.375rem;
 }
-.case__link:hover{color:var(--iron-700)}
-.case__link svg{width:14px;height:14px}
-.proof__quote{
-  margin-top:clamp(2rem,4vw,3rem);padding-left:1.25rem;border-left:2px solid var(--iron);
-  display:flex;flex-direction:column;gap:.75rem;max-width:56ch;
-}
-.proof__quote p{font-size:1.375rem;line-height:1.3;letter-spacing:var(--track-heading)}
-.proof__quote cite{font-style:normal;font-size:var(--t-small);color:var(--text-secondary)}
-/* Needs .proof__quote to outrank `.proof__quote p` on the font-size above. */
-.proof__quote .proof__frame{
-  font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase;
-  color:var(--iron);line-height:1.2;
-}
+.stats__more a:hover{color:var(--iron-700)}
+.stats__more svg{width:14px;height:14px}
 
 /* ---------- question cards ---------- */
 .qgrid{display:grid;gap:1rem;grid-template-columns:1fr}
@@ -556,64 +532,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="shell">
     <div class="proof__head" data-reveal>
       <div>
-        <p class="eyebrow">Client results</p>
-        <h2>Deadlines that did not move.</h2>
+        <p class="eyebrow">Client result</p>
+        <h2>Bound the day the loan was set to close.</h2>
       </div>
-      <p class="lead">Kiely Properties needed Builder&rsquo;s Risk before a construction loan could close. Two more contractors who moved their programs to InFrame follow it. <a class="lead__link" href="https://www.inframerisk.com/case-studies" target="_blank" rel="noopener" data-cta="cta_click" data-cta-id="all_case_studies" data-cta-location="client_results">See all our case studies.</a></p>
+      <p class="lead">Kiely Properties had a construction loan closing on October 7, and the bank&rsquo;s last condition was Builder&rsquo;s Risk. Dan Kiely called InFrame that morning. <a class="lead__link" href="https://www.inframerisk.com/case-studies/kiely-properties" target="_blank" rel="noopener" data-cta="cta_click" data-cta-id="case_kiely" data-cta-location="client_results">Read the full story.</a></p>
     </div>
 
-    <div class="cases">
-      <article class="case" data-reveal>
-        <span class="case__tag">Home builder</span>
-        <p class="case__who">Kiely Properties · Wentzville, MO</p>
-        <h3>Builder&rsquo;s risk bound the day they called.</h3>
-        <p class="small">A construction loan was closing and builder&rsquo;s risk was the bank&rsquo;s last condition. One call became a complete submission, and the loan closed on time.</p>
-        <div class="case__stat">
-          <span class="case__num">12 min</span>
-          <span class="case__cap">One call, quoted and bound that day</span>
-        </div>
-        <a class="case__link" href="https://www.inframerisk.com/case-studies/kiely-properties"
-           data-cta="cta_click" data-cta-id="case_kiely" data-cta-location="client_results">
-          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
-        </a>
-      </article>
+    <ul class="tagrow" data-reveal>
+      <li>Spec home &middot; O&rsquo;Fallon, MO</li>
+      <li>Nine-month build</li>
+      <li>Construction loan</li>
+    </ul>
 
-      <article class="case" data-reveal>
-        <span class="case__tag">Landscaping</span>
-        <p class="case__who">DHR Construction · American Canyon, CA</p>
-        <h3>Switched brokers a week before renewal.</h3>
-        <p class="small">Four years of renewal quotes arriving in the final 10 days. InFrame took over and bound all five core lines, with workers&rsquo; compensation 17% lower.</p>
-        <div class="case__stat">
-          <span class="case__num">5 days</span>
-          <span class="case__cap">From broker change to a bound program</span>
-        </div>
-        <a class="case__link" href="https://www.inframerisk.com/case-studies/dhr-construction"
-           data-cta="cta_click" data-cta-id="case_dhr" data-cta-location="client_results">
-          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
-        </a>
-      </article>
-
-      <article class="case" data-reveal>
-        <span class="case__tag">Flooring subcontractor</span>
-        <p class="case__who">Leonard&rsquo;s Services · Anaheim, CA</p>
-        <h3>Certificates that keep payments moving.</h3>
-        <p class="small">Builders hold payment without a current certificate on file. InFrame consolidated six policies and built master templates for 39 builders and partners.</p>
-        <div class="case__stat">
-          <span class="case__num">178</span>
-          <span class="case__cap">Certificates issued since renewal</span>
-        </div>
-        <a class="case__link" href="https://www.inframerisk.com/case-studies/leonards-services"
-           data-cta="cta_click" data-cta-id="case_leonards" data-cta-location="client_results">
-          Read the full story <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
-        </a>
-      </article>
+    <div class="stats" data-reveal>
+      <div class="stat">
+        <span class="stat__num">12 min</span>
+        <span class="stat__cap">One call gave InFrame everything the submission needed: the size of the house, how it would be built and the schedule.</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">Same day</span>
+        <span class="stat__cap">Quote and binder issued, placed with a top national carrier suited to a fast Builder&rsquo;s Risk submission.</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">12:01 a.m.</span>
+        <span class="stat__cap">Coverage in force the next morning, with the bank named as mortgagee, as the loan required.</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">0 days</span>
+        <span class="stat__cap">Added to the closing date the bank had set. The construction loan closed on schedule.</span>
+      </div>
     </div>
 
-    <blockquote class="proof__quote" data-reveal>
-      <p class="proof__frame">Did the loan close on time?</p>
-      <p>&ldquo;It did, thank you.&rdquo;</p>
-      <cite>Dan Kiely, Kiely Properties &mdash; builder&rsquo;s risk quoted and bound the day he called</cite>
-    </blockquote>
+    <p class="stats__more" data-reveal>
+      <a href="https://www.inframerisk.com/case-studies" target="_blank" rel="noopener"
+         data-cta="cta_click" data-cta-id="all_case_studies" data-cta-location="client_results">
+        See all our case studies <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ext"/></svg>
+      </a>
+    </p>
 
     <div class="ctas" style="margin-top:clamp(2rem,4vw,2.75rem)" data-reveal>
       <a class="btn btn--primary" href="#request"
