@@ -257,6 +257,11 @@ p{margin:0}
 }
 .proof__quote p{font-size:1.375rem;line-height:1.3;letter-spacing:var(--track-heading)}
 .proof__quote cite{font-style:normal;font-size:var(--t-small);color:var(--text-secondary)}
+/* Needs .proof__quote to outrank `.proof__quote p` on the font-size above. */
+.proof__quote .proof__frame{
+  font-size:var(--t-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:var(--iron);line-height:1.2;
+}
 
 /* ---------- question cards ---------- */
 .qgrid{display:grid;gap:1rem;grid-template-columns:1fr}
@@ -338,6 +343,31 @@ p{margin:0}
 .faq summary:hover{color:var(--iron)}
 .faq .a{padding:0 3rem 1.5rem 0;font-size:var(--t-body);line-height:1.65;color:var(--text-secondary);max-width:68ch}
 
+/* ---------- accordion on the black band ----------
+   Iron on #1F1F1F is only 2.0:1, so the numerals and the plus sign go light
+   here rather than brand red. */
+.faq--dark{border-bottom-color:var(--border-inverse)}
+.faq--dark details{border-top-color:var(--border-inverse)}
+.faq--dark summary{color:var(--white)}
+.faq--dark summary:hover{color:var(--grey-100)}
+.faq--dark summary::after{
+  background:
+    linear-gradient(var(--white),var(--white)) center/100% 2px no-repeat,
+    linear-gradient(var(--white),var(--white)) center/2px 100% no-repeat;
+}
+.faq--dark .a{color:var(--grey-200)}
+.work summary{gap:1rem}
+.work summary>span:last-of-type{flex:1 1 auto}
+.work__n{
+  /* grey-400 on the black band is 4.35:1, just under AA for text this size. */
+  flex:0 0 auto;font-size:var(--t-small);color:var(--grey-200);
+  font-variant-numeric:tabular-nums;min-width:2.25rem;
+}
+.work .a{padding-left:3.25rem}
+@media (max-width:520px){.work .a{padding-left:0}}
+.lead__link{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.lead__link:hover{color:var(--iron)}
+
 /* ---------- closing ---------- */
 .closing{position:relative;background:var(--black);color:var(--white);overflow:hidden}
 .closing__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -351,8 +381,8 @@ p{margin:0}
 .closing h2{max-width:20ch}
 .closing .lead{color:var(--text-on-inverse)}
 .closing .small{color:var(--grey-200)}
-.closing__wordmark{position:relative;overflow:hidden;height:clamp(3.5rem,8vw,8rem)}
-.closing__wordmark img{width:100%}
+.closing__wordmark{position:relative;overflow:hidden;aspect-ratio:3952/790}
+.closing__wordmark img{display:block;width:100%;height:auto}
 
 /* ---------- footer ---------- */
 .foot{background:var(--black);color:var(--grey-200)}
@@ -496,7 +526,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="eyebrow">Client results</p>
         <h2>What changes in the first weeks, not the first year.</h2>
       </div>
-      <p class="lead">Three contractors who moved their programs to InFrame. Each story is published in full on inframerisk.com.</p>
+      <p class="lead">Three contractors who moved their programs to InFrame. <a class="lead__link" href="https://www.inframerisk.com/case-studies" target="_blank" rel="noopener" data-cta="cta_click" data-cta-id="all_case_studies" data-cta-location="client_results">See all our case studies.</a></p>
     </div>
 
     <div class="cases">
@@ -547,8 +577,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <blockquote class="proof__quote" data-reveal>
+      <p class="proof__frame">Why DHR left their last broker</p>
       <p>&ldquo;It feels like we were an afterthought.&rdquo;</p>
-      <cite>Aaron Kappe, Operations, DHR Construction &mdash; on the broker he replaced</cite>
+      <cite>Aaron Kappe, Operations, DHR Construction</cite>
     </blockquote>
 
     <div class="ctas" style="margin-top:clamp(2rem,4vw,2.75rem)" data-reveal>
@@ -605,33 +636,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="max-width:52rem;margin-bottom:clamp(2.5rem,5vw,4rem)" data-reveal>
       <p class="eyebrow">How we work together</p>
       <h2>How your business operates shapes every insurance and risk decision we make.</h2>
+      <p class="lead" style="margin-top:1.25rem">We learn how your business works, use that to find and compare coverage options, and stay involved as risks and opportunities change. Our technology keeps everything connected and surfaces what matters, while specialists interpret it and help you decide what to do next.</p>
     </div>
-    <div class="changes">
-      <div class="change" data-reveal>
-        <h3>Show up prepared</h3>
-        <p>We read your program from the inside and collect market data from the outside before the first real meeting.</p>
-      </div>
-      <div class="change" data-reveal>
-        <h3>Bid more of the work you want</h3>
-        <p>We check your program against what owners and developers in your counties actually require, so you find out you are ineligible before you lose the job, not after.</p>
-      </div>
-      <div class="change" data-reveal>
-        <h3>Certificates read, not filed</h3>
-        <p>Every sub certificate, and ideally the policy behind it, checked against your contract&rsquo;s requirements and the project requirements more broadly.</p>
-      </div>
-      <div class="change" data-reveal>
-        <h3>Go to market with a real story</h3>
-        <p>Your operations translated into a submission underwriters can price properly, instead of a form that makes you look like everyone else.</p>
-      </div>
-      <div class="change" data-reveal>
-        <h3>Run the renewal as a project, not a deadline</h3>
-        <p>We start working on renewals at least a quarter out to get the best terms going forward, with coverage designed around next year&rsquo;s work.</p>
-      </div>
-      <div class="change" data-reveal>
-        <h3>Know what you are actually paying for</h3>
-        <p>Costs allocated to the projects, payroll classes and entities that generate them, so the annual audit is not the first time you see it.</p>
-      </div>
+    <div class="faq faq--dark work" data-reveal>
+      <details open>
+        <summary><span class="work__n">01</span><span>Show up prepared</span></summary>
+        <p class="a">We use internal and external sources to get a deep understanding of your operations, the businesses you contract with and your market before we start.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">02</span><span>Move fast on intake</span></summary>
+        <p class="a">We make onboarding easy, using automation and moving fast to obtain what we need with minimal disruption.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">03</span><span>Shop your program</span></summary>
+        <p class="a">We use deep relationships across insurance markets to compare coverage options and to develop the ideal program for you.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">04</span><span>Present it clearly</span></summary>
+        <p class="a">We take pride in our proposals. We show our work and explain coverage options simply and clearly to inform the right decisions.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">05</span><span>Stay involved</span></summary>
+        <p class="a">We track and analyze your contracts, requirements and coverage continuously, with our technology and specialists flagging what needs attention.</p>
+      </details>
+      <details>
+        <summary><span class="work__n">06</span><span>Renew early, grow further</span></summary>
+        <p class="a">We start working on renewals early, informed by market monitoring and our quarterly meetings, so each year&rsquo;s program is stronger than the last.</p>
+      </details>
     </div>
+
     <div class="ctas" style="margin-top:clamp(1.5rem,3vw,2rem)" data-reveal>
       <a class="btn btn--light" href="#request"
          data-cta="cta_click" data-cta-id="get_quote" data-cta-location="what_changes">
@@ -775,7 +808,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="small">Licensed in all 50 states and DC · InFrame Insurance Services LLC</p>
   </div>
   <div class="shell closing__wordmark" aria-hidden="true">
-    <img src="../assets/inframe-logotype-white.svg" alt="" loading="lazy">
+    <img src="../assets/inframe-logotype-white.svg" alt="" loading="lazy" width="3952" height="1000">
   </div>
 </section>
 
