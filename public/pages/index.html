@@ -387,62 +387,54 @@ summary:focus-visible,textarea:focus-visible{
 <main id="main" class="band band--light idx">
   <div class="shell">
     <span class="rule-amber"></span>
-    <h1>Paid search landing page mockups</h1>
-    <p class="lede">Paid search landing pages in the InFrame 2026 brand system. Copy is drawn from the approved wireframe and the approved homepage, and is still under client review.</p>
+    <h1>Paid search landing pages</h1>
+    <p class="lede">Every live paid search landing page, on the InFrame Brand 2.0 system that launched with inframerisk.com. <code>/trade</code>, <code>/contractor-insurance</code>, <code>/counterparty-compliance</code> and <code>/broker</code> were retired in December, and the broker campaign now points at the root. All pages remain <code>noindex</code>.</p>
 
     <div class="cards-idx">
-      <a class="pcard" href="../builders-risk/">
-        <span class="kicker">Landing Page &middot; Builder&rsquo;s Risk</span>
-        <h2>Builder&rsquo;s Risk</h2>
-        <p>Ground-up commercial, multifamily, and commercial renovation projects. Headline swaps on an allowlisted <code>?ag=</code> parameter for the lender, broker and installation floater ad groups. Nine FAQs, and a scope note that routes homeowners away before they fill anything in. <b>The form is not connected yet:</b> Builder&rsquo;s Risk needs its own Fillout form, specified in <code>integration/fillout-build-spec-builders-risk.md</code>. Primary CTA: Get a Quote. Secondary: Call an Advisor.</p>
-        <span class="path">go.inframerisk.com/builders-risk &middot; try ?ag=lender</span>
-      </a>
-
-      <a class="pcard" href="../broker/">
-        <span class="kicker">Quality Score mockup &middot; Broker</span>
-        <h2>Broker and risk program</h2>
-        <p>Next-version mockup for the searches that converted: construction insurance broker, contractor insurance broker, contractor risk management program, and contractor general liability insurance quote. Headline swaps on an allowlisted <code>?kw=</code> parameter. Value strip under the hero, 120-day renewal timeline, risk program section, and advisor credibility. Primary CTA: Get a quote. Secondary: Call an advisor.</p>
-        <span class="path">go.inframerisk.com/broker &middot; try ?kw=construction%20insurance%20broker</span>
-      </a>
-
-      <a class="pcard" href="../trade/">
-        <span class="kicker">Quality Score mockup &middot; Trade</span>
-        <h2>Specialty trade, one template</h2>
-        <p>Next-version mockup for trade searches. One template, seven trades, swapped on an allowlisted <code>?trade=</code> parameter in the headline, the subhead, and one proof line. Defaults to specialty trade contractors with no parameter. Same value strip, renewal timeline, and advisor section as the broker page.</p>
-        <span class="path">go.inframerisk.com/trade &middot; try ?trade=electrical</span>
-      </a>
-
-      <a class="pcard" href="../contractor-insurance/">
-        <span class="kicker">Landing Page &middot; Subcontractor</span>
-        <h2>Specialty Trade Contractor</h2>
-        <p>Campaign 1, all seven trade ad groups. Owner or CFO at a mid-market commercial trade contractor. Eight FAQs from the subcontractor tab of the FAQ sheet. Primary CTA: Get a free insurance review. Secondary: Talk to a risk advisor.</p>
-        <span class="path">go.inframerisk.com/contractor-insurance</span>
+      <a class="pcard" href="../">
+        <span class="kicker">Landing Page &middot; Root</span>
+        <h2>General Contractor (root)</h2>
+        <p>The page <code>go.inframerisk.com</code> serves at the root, and the destination for the retired <code>/broker</code> campaign. Identical to <code>/general-contractor-insurance</code> apart from the depth of the asset paths; edit that one and copy it here, per <code>DEPLOY.md</code>. Brand 2.0.</p>
+        <span class="path">go.inframerisk.com</span>
       </a>
 
       <a class="pcard" href="../general-contractor-insurance/">
         <span class="kicker">Landing Page &middot; General Contractor</span>
         <h2>General Contractor</h2>
-        <p>Campaign 3.1 Construction Broker and 3.3 Risk Advisory, moved off the subcontractor page. A mid-market general contractor buying their own program. The FAQ sheet has no tab for this page, so five of its six questions come from the homepage tab and the fit question was written for this page. Primary CTA: Get a free insurance review. Secondary: Talk to a risk advisor.</p>
+        <p>For general contractors, subcontractors and developers. Hero form, three client results on a shared subgrid, the homepage&rsquo;s six-step &ldquo;How we work together&rdquo; accordion, seven FAQs. Brand 2.0, Switzer self-hosted, no framework. This is the page the other two are built from.</p>
         <span class="path">go.inframerisk.com/general-contractor-insurance</span>
       </a>
 
-      <a class="pcard" href="../counterparty-compliance/">
-        <span class="kicker">Landing Page &middot; Counterparty</span>
-        <h2>Counterparty Compliance</h2>
-        <p>Campaign 2, all five ad groups, plus 3.2 Real Estate Owner. Risk manager, controller or ops lead at a mid-market GC, or a developer-owner. Eight FAQs from the sheet&rsquo;s general contractor tab, which is entirely about monitoring subcontractors, plus a fit question written for this page. Primary CTA: Check one project for gaps. Secondary: Talk to a risk advisor.</p>
-        <span class="path">go.inframerisk.com/counterparty-compliance</span>
+      <a class="pcard" href="../subcontractor-insurance/">
+        <span class="kicker">Landing Page &middot; Subcontractor</span>
+        <h2>Specialty Trade Contractor</h2>
+        <p>One page for the whole Specialty Trade campaign. <code>?trade=</code> selects one of seven approved entries &mdash; electrical, hvac, plumbing, concrete, flooring, painting, drywall &mdash; and swaps the H1 noun, the lede phrase, the document title and the highlighted chip. Defaults to specialty trade contractors. Coverage lines in &ldquo;What we handle&rdquo; serve the coverage ad group. Brand 2.0.</p>
+        <span class="path">go.inframerisk.com/subcontractor-insurance &middot; try ?trade=electrical</span>
+      </a>
+
+      <a class="pcard" href="../builders-risk/">
+        <span class="kicker">Landing Page &middot; Builder&rsquo;s Risk</span>
+        <h2>Builder&rsquo;s Risk</h2>
+        <p>Ground-up commercial, multifamily and renovation. Rebuilt on Brand 2.0 keeping the approved copy: the four ways a project stalls, the three audiences, nine FAQs and the scope note that routes homeowners away. <code>?ag=</code> swaps the headline for the lender, broker and floater ad groups. Form <code>qPF4Wab4Beus</code> is connected.</p>
+        <span class="path">go.inframerisk.com/builders-risk &middot; try ?ag=lender</span>
+      </a>
+
+      <a class="pcard" href="../thank-you/">
+        <span class="kicker">Utility &middot; Confirmation</span>
+        <h2>Thank you</h2>
+        <p>Post-submission confirmation. <code>/thank-you-received</code> is an identical second copy. Not a campaign destination.</p>
+        <span class="path">go.inframerisk.com/thank-you</span>
       </a>
 
       <a class="pcard pcard--wire" href="../wireframe.html">
         <span class="kicker">Source document</span>
         <h2>Wireframe, structure and copy</h2>
-        <p>The original black and white review document: all 26 modules, rationale notes, approval and verify flags, and the approval register. Untouched, so it still documents the retired gap report page and the single-CTA decision.</p>
+        <p>The original brief: module numbers, rationale notes, approval flags and the approval register, all stripped from the live pages by design.</p>
         <span class="path">wireframe.html</span>
       </a>
     </div>
 
     <div class="note-strip">
-      <p><b>The two Quality Score pages.</b> The first two cards are the next version of the landing pages, built to fix the Below average &ldquo;landing page experience&rdquo; rating on the non-brand keywords. They reuse the same brand system, header, footer, legal fine print, Fillout embed, attribution script and Tag Manager container as the three pages below them. The band under the hero carries the offer in three numbered steps, over a licensing line drawn from the approved footer copy and public licence records. No client result appears on either page. Copy on both was confirmed on 12 Nov and the review tags have been removed.</p>
       <p><b>How to review.</b> These are the visitor-facing pages only. The internal rationale notes, approval and verify flags, module numbers and the approval register live in the wireframe document and are stripped from the pages by design.</p>
       <p>Copy comes from three approved sources: the wireframe document, the homepage, and the FAQ sheet. The mid-market focus is stated in body copy only, not in any headline or hero lede, and each page answers it directly in an &ldquo;Is InFrame a fit&rdquo; FAQ, in words rather than revenue bands. Several claims are still unapproved, and every page is set to noindex until they clear.</p>
     </div>
