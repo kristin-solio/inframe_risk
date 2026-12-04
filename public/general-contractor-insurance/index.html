@@ -223,6 +223,19 @@ p{margin:0}
 }
 .case__who{font-size:var(--t-small);color:var(--text-secondary)}
 .case h3{margin-top:-.25rem}
+@media (min-width:760px){
+  /* Six shared rows -- tag, company, headline, body, stat, link -- so the same
+     element starts on the same line in all three cards however the copy wraps.
+     Browsers without subgrid keep the flex column and the bottom-anchored stat. */
+  .cases{grid-template-rows:repeat(6,auto)}
+  @supports (grid-template-rows:subgrid){
+    .case{display:grid;grid-template-rows:subgrid;grid-row:1 / span 6;gap:1rem}
+    /* In a grid, align-self is the block axis, so the tag needs justify-self
+       to keep its border hugging the text instead of spanning the card. */
+    .case__tag{justify-self:start}
+    .case__link{justify-self:start}
+  }
+}
 .case__stat{
   border-top:1px solid var(--beige-300);padding-top:1rem;margin-top:auto;
   display:flex;flex-direction:column;gap:.25rem;
@@ -488,13 +501,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="cases">
       <article class="case" data-reveal>
-        <span class="case__tag">Construction</span>
-        <p class="case__who">DHR Construction · Golf course construction · American Canyon, CA</p>
+        <span class="case__tag">Landscaping</span>
+        <p class="case__who">DHR Construction · American Canyon, CA</p>
         <h3>Switched brokers a week before renewal.</h3>
-        <p class="small">Four years running, the previous broker delivered renewal quotes in the final 10 days. InFrame took over the placement and bound all five core lines, then issued all 87 certificates two days before the policies took effect. The workers&rsquo; compensation renewal came back 17% lower from a top carrier.</p>
+        <p class="small">Four years of renewal quotes arriving in the final 10 days. InFrame took over and bound all five core lines, with workers&rsquo; compensation 17% lower.</p>
         <div class="case__stat">
           <span class="case__num">5 days</span>
-          <span class="case__cap">From broker change to a bound core program</span>
+          <span class="case__cap">From broker change to a bound program</span>
         </div>
         <a class="case__link" href="https://www.inframerisk.com/case-studies/dhr-construction"
            data-cta="cta_click" data-cta-id="case_dhr" data-cta-location="client_results">
@@ -503,13 +516,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
 
       <article class="case" data-reveal>
-        <span class="case__tag">Construction</span>
-        <p class="case__who">Leonard&rsquo;s Services · Flooring and tile subcontractor · Anaheim, CA</p>
-        <h3>Certificates that keep builder payments moving.</h3>
-        <p class="small">Large builders pay on fixed cycles and expect a current certificate on file before they release payment. InFrame consolidated the main program plus five more policies, then built nine master templates to serve 39 builders, owners and partners.</p>
+        <span class="case__tag">Flooring subcontractor</span>
+        <p class="case__who">Leonard&rsquo;s Services · Anaheim, CA</p>
+        <h3>Certificates that keep payments moving.</h3>
+        <p class="small">Builders hold payment without a current certificate on file. InFrame consolidated six policies and built master templates for 39 builders and partners.</p>
         <div class="case__stat">
           <span class="case__num">178</span>
-          <span class="case__cap">Certificates issued since renewal &mdash; 164 in the first three days</span>
+          <span class="case__cap">Certificates issued since renewal</span>
         </div>
         <a class="case__link" href="https://www.inframerisk.com/case-studies/leonards-services"
            data-cta="cta_click" data-cta-id="case_leonards" data-cta-location="client_results">
@@ -518,13 +531,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
 
       <article class="case" data-reveal>
-        <span class="case__tag">Construction</span>
-        <p class="case__who">Kiely Properties · Home builder · Wentzville, MO</p>
-        <h3>Builder&rsquo;s risk bound the day the lender asked.</h3>
-        <p class="small">A construction loan was set to close on October 7 and builder&rsquo;s risk was the bank&rsquo;s last condition. One call became a complete submission, the binder named the bank as mortgagee, coverage started at 12:01 the next morning, and the loan closed on time.</p>
+        <span class="case__tag">Home builder</span>
+        <p class="case__who">Kiely Properties · Wentzville, MO</p>
+        <h3>Builder&rsquo;s risk bound the day they called.</h3>
+        <p class="small">A construction loan was closing and builder&rsquo;s risk was the bank&rsquo;s last condition. One call became a complete submission, and the loan closed on time.</p>
         <div class="case__stat">
           <span class="case__num">12 min</span>
-          <span class="case__cap">One call, quoted and bound the same day</span>
+          <span class="case__cap">One call, quoted and bound that day</span>
         </div>
         <a class="case__link" href="https://www.inframerisk.com/case-studies/kiely-properties"
            data-cta="cta_click" data-cta-id="case_kiely" data-cta-location="client_results">
