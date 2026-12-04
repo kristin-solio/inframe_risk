@@ -381,7 +381,8 @@ p{margin:0}
 .closing h2{max-width:20ch}
 .closing .lead{color:var(--text-on-inverse)}
 .closing .small{color:var(--grey-200)}
-.closing__wordmark{position:relative;overflow:hidden;aspect-ratio:3952/790}
+/* Matches the homepage hero: the wordmark's viewBox crops the letters at the baseline. */
+.closing__wordmark{position:relative;overflow:hidden}
 .closing__wordmark img{display:block;width:100%;height:auto}
 
 /* ---------- footer ---------- */
@@ -808,7 +809,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="small">Licensed in all 50 states and DC · InFrame Insurance Services LLC</p>
   </div>
   <div class="shell closing__wordmark" aria-hidden="true">
-    <img src="assets/inframe-logotype-white.svg" alt="" loading="lazy" width="3952" height="1000">
+    <img src="assets/inframe-wordmark-white.svg" alt="" loading="lazy" width="1760" height="262">
   </div>
 </section>
 
