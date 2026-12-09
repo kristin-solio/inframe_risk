@@ -1,25 +1,35 @@
 Daniel — all your notes are implemented and live on staging:
 https://inframe-risk-contractor-insurance.onrender.com
 
-Two of them turned out to be real bugs rather than styling preferences. The drawing next to "Three steps" was rendering at 416x624 against a true 900x615, so it was stretched to roughly double height at every screen size. And the four boxes bottom-aligned their body copy, so with a mix of one- and two-line headings the text started at four different heights. Both fixed at the root.
+Running through them in your order.
 
-On the quote box: I cut the connection setup time, but most of that wait happens inside Fillout's iframe and nothing on our pages can reach it. I'm slimming the form itself now, which is where the remaining gains are.
+*Main LP*
 
-*Two things surfaced while I was in there that block go-live.* Both cost more than load time does:
+• Hero lead now reads: "We analyze your subcontractors' certificates and the policies behind them, and compare both to your owner contracts and subcontracts, so gaps surface before a claim or a held payment does." Close to your version, reordered so it parses cleanly.
+• "What changes in the first weeks, not the first year." → "Clients often see changes in the first few weeks, not at the end of the first year." Went with your third option because that section is the case studies. Your shorter "We get to work immediately, not just at renewal" is punchier if you'd rather have force than specificity. Easy swap.
+• "Send us your contracts, your subcontracts from one project…" → "Send us contracts and subcontracts from one project, and your current policies."
+• "We read both" → "We analyze both, against each other." I took "analyze" through the meta descriptions too, so the search snippets match the page.
+• "a national licensed" → "a nationally licensed."
 
-*1. Four live URLs disappear when we promote this.* `/contractor-insurance`, `/counterparty-compliance`, `/broker` and `/trade` are live today and gone on the new build, and subcontractor has moved to `/subcontractor-insurance`. If the Ads final URLs still point at the old paths, those ads 404 the moment we merge. Can you confirm which campaigns point where, and whether counterparty-compliance is retired as a campaign or only as a page? We'll either redirect or update the final URLs.
+*Subcontractor LP*
 
-*2. No Google Ads conversion tag on any page.* The thank-you pages load GTM and nothing else, and nobody has confirmed how Fillout signals a completed submission back to the page. Has a test lead ever landed as a conversion in Ads? If not, Smart Bidding has been optimising blind and that's the bigger spend problem.
+• Hero lead now reads: "We analyze your contracts with general contractors against the actual policies behind your certificates, so a gap never becomes the reason a job waits or a payment stalls."
+• Trades strip: all chips are one colour now. Worth knowing what it was — the red marked the trade the ad clicked through on, so an electrical ad highlighted Electrical. Your read on self-selection is right and it's gone, and the H1 and page title still swap per trade, so the personalisation is intact, just no longer visible.
+• Same headline, step and licensing changes as above.
 
-Separately, every page still carries `noindex`. It went on because the copy was unapproved. Confirm the copy is signed off and it comes off.
+*Builder's Risk*
 
-Four quick calls I made that need your eye:
+• "And not just any policy." → "It cannot be just any policy." You were right that it referred to nothing. It sits in a separate column from the headline it was continuing, so the connection broke on screen.
+• Box 01 is cut to: "Hard-cost limits where the loan is underwritten to completed value. Additional insured where mortgagee and loss payee are required. No soft costs, where interest carry and lost rent are the exposure." I kept the mortgagee/loss payee distinction rather than collapsing it, since that's the actual failure mode. Worth a second pair of eyes on the accuracy.
+• Box 04 trimmed to match, so all four boxes now sit within a line of each other.
+• "We read the loan documents" and "We read your project documents" both move to "analyze."
 
-• *Headline* — went with "Clients often see changes in the first few weeks, not at the end of the first year." Your shorter "We get to work immediately, not just at renewal" is punchier if you'd rather have force than specificity.
-• *Main LP lead* — now reads "We analyze your subcontractors' certificates and the policies behind them, and compare both to your owner contracts and subcontracts." Confirm that's the meaning you intended.
-• *Builder's Risk* — "And not just any policy" now reads "It cannot be just any policy." You were right that it referred to nothing; it sits in a separate column from the headline it was continuing.
-• *Builder's Risk box 01* — shortened, but I kept the mortgagee/loss payee distinction rather than collapsing it, since that's the actual failure mode. Worth a second pair of eyes on the accuracy.
+*The two layout ones were real bugs, not styling*
 
-One heads up on the trades strip: the red chip wasn't decorative, it marked the trade the ad clicked through on. It's gone per your note, and the H1 and page title still swap per trade, so the personalisation is intact, just no longer visible.
+The drawing next to "Three steps" was rendering at 416x624 against a true 900x615, so it was stretched to roughly double height at every screen size. And the four boxes bottom-aligned their body copy, so with a mix of one- and two-line headings the text started at four different heights. Both fixed at the root rather than nudged.
 
-Can you come back on the URL map by [day]? That's the one holding up the merge.
+*The quote box*
+
+I cut the connection setup time, but most of that wait happens inside Fillout's iframe and nothing on our pages reaches it. I'm slimming the form itself now, which is where the rest of the gain is.
+
+Take a look at staging and flag anything that didn't land the way you meant it. The headline and the Builder's Risk box 01 wording are the two I'd most want your call on.
