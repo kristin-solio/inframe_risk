@@ -6,8 +6,15 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="theme-color" content="#1F1F1F">
 <title>Builder&rsquo;s Risk Insurance for Commercial Projects · InFrame</title>
-<meta name="description" content="Builder&rsquo;s Risk insurance for ground-up commercial, multifamily and renovation projects, read against your loan documents and your construction contract.">
+<meta name="description" content="Builder&rsquo;s Risk insurance for ground-up commercial, multifamily and renovation projects, analyzed against your loan documents and your construction contract.">
 <link rel="preload" href="../assets/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The quote form is the page's conversion point and the slowest thing on it.
+     Warm both Fillout hosts here and start the embed script downloading during
+     head parse; it still executes in its old place at the end of the body, so
+     the embed's own order of operations is unchanged. -->
+<link rel="preconnect" href="https://server.fillout.com" crossorigin>
+<link rel="preconnect" href="https://forms.fillout.com" crossorigin>
+<link rel="preload" href="https://server.fillout.com/embed/v1/" as="script" crossorigin>
 <link rel="preload" href="../assets/hero-site-team.jpg" as="image" fetchpriority="high">
 <style>
 /* ============================================================
@@ -186,7 +193,17 @@ p{margin:0}
 @media (min-width:1000px){.formcard{max-width:420px;margin-left:auto}}
 .formcard__title{font-size:1.25rem;line-height:1.2;letter-spacing:var(--track-heading)}
 .formcard__note{margin-top:.375rem;font-size:var(--t-small);color:var(--text-secondary)}
-.fillout-embed{width:100%;min-height:300px;margin-top:.875rem}
+.fillout-embed{width:100%;min-height:300px;margin-top:.875rem;position:relative}
+/* Skeleton under the embed. The Fillout iframe is opaque, so it covers this
+   as soon as it paints; the script removes it either way. */
+.formskel{position:absolute;inset:0;display:grid;align-content:start;gap:.875rem;pointer-events:none}
+.formskel span{display:block;height:2.75rem;border-radius:var(--r-control);background:var(--beige-200)}
+.formskel span:first-child{height:1rem;width:45%;margin-bottom:.25rem}
+.formskel span:last-child{background:var(--beige-300);width:60%}
+@media (prefers-reduced-motion:no-preference){
+  .formskel span{animation:skel 1.4s var(--ease) infinite}
+  @keyframes skel{50%{opacity:.45}}
+}
 
 /* ---------- qualification strip ---------- */
 .handle{padding-block:clamp(2.5rem,5vw,3.5rem)}
@@ -252,6 +269,20 @@ p{margin:0}
 }
 .qcard__n{font-size:var(--t-small);color:var(--iron);font-variant-numeric:tabular-nums}
 .qcard p{margin-top:auto;font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+/* Headings run one or two lines, so flex alone leaves the body copy starting at
+   four different heights. Subgrid hands the number, the heading and the body
+   their own shared row, which lines all four cards up. Browsers without it keep
+   the flex layout above. */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:620px){
+    .qgrid{grid-template-rows:repeat(2,auto auto 1fr)}
+    .qcard{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+    .qcard p{margin-top:0}
+  }
+  @media (min-width:1040px){
+    .qgrid{grid-template-rows:auto auto 1fr}
+  }
+}
 
 /* ---------- what changes (dark) ---------- */
 .changes{display:grid;gap:0 clamp(2rem,4vw,3rem);grid-template-columns:1fr}
@@ -270,7 +301,7 @@ p{margin:0}
   align-items:center;margin-bottom:clamp(2.5rem,5vw,3.5rem);
 }
 @media (min-width:900px){.steps__head{grid-template-columns:1.1fr .9fr}}
-.steps__head img{width:100%;max-width:26rem;justify-self:end}
+.steps__head img{width:100%;height:auto;max-width:26rem;justify-self:end}
 .steps{display:grid;gap:1rem;grid-template-columns:1fr}
 @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
 .step{
@@ -475,7 +506,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero__head">
       <p class="eyebrow">Commercial Builder&rsquo;s Risk insurance</p>
       <h1 class="ag-headline">Builder&rsquo;s Risk insurance for commercial projects.</h1>
-      <p class="lead">We read the loan documents and the construction contract before we go to market, so the policy carries the limit, the named parties, and the soft costs your lender is actually asking for. For commercial and multifamily projects only.</p>
+      <p class="lead">We analyze the loan documents and the construction contract before we go to market, so the policy carries the limit, the named parties, and the soft costs your lender is actually asking for. For commercial and multifamily projects only.</p>
     </div>
 
     <div class="hero__form" id="request">
@@ -486,7 +517,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              data-fillout-id="qPF4Wab4Beus"
              data-fillout-embed-type="standard"
              data-fillout-inherit-parameters
-             data-fillout-dynamic-resize></div>
+             data-fillout-dynamic-resize><div class="formskel" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
       </div>
     </div>
 
@@ -591,13 +622,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="eyebrow">What&rsquo;s at stake</p>
         <h2>Your lender will not release money until Builder&rsquo;s Risk is in place.</h2>
       </div>
-      <p class="lead">And not just any policy. The loan documents describe a specific one, down to the limit basis, the capacity the lender is named in, and whether soft costs are covered. Projects rarely stall because nobody bought the cover. They stall on the detail.</p>
+      <p class="lead">It cannot be just any policy. The loan documents describe a specific one, down to the limit basis, the capacity the lender is named in, and whether soft costs are covered. Projects rarely stall because nobody bought the cover. They stall on the detail.</p>
     </div>
     <div class="qgrid">
       <div class="qcard" data-reveal>
         <span class="qcard__n">01</span>
         <h3>The policy does not match the loan documents</h3>
-        <p>A limit written to hard costs when the loan is underwritten to completed value. The lender added as an additional insured when the documents call for mortgagee and loss payee. No soft costs, when interest carry and lost rent are the exposure.</p>
+        <p>Hard-cost limits where the loan is underwritten to completed value. Additional insured where mortgagee and loss payee are required. No soft costs, where interest carry and lost rent are the exposure.</p>
       </div>
       <div class="qcard" data-reveal>
         <span class="qcard__n">02</span>
@@ -612,7 +643,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="qcard" data-reveal>
         <span class="qcard__n">04</span>
         <h3>The term runs out before the job does</h3>
-        <p>The policy is written to the schedule, not to completion. An extension is not automatic: the carrier has to agree to it, and it is a harder conversation after the term has lapsed than before.</p>
+        <p>The policy is written to the schedule, not to completion. An extension is not automatic. The carrier has to agree, and that is a harder conversation after the term lapses than before it does.</p>
       </div>
     </div>
   </div>
@@ -629,7 +660,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="faq faq--dark work" data-reveal>
       <details open>
         <summary><span class="work__n">01</span><span>Developers and owners</span></summary>
-        <p class="a">Projects carrying a construction loan. We read the loan documents before we go to market: the required limit and how it is calculated, mortgagee and loss payee wording, soft costs and delay in completion, and whether your lease-up schedule means you need permission to occupy before the job is finished.</p>
+        <p class="a">Projects carrying a construction loan. We analyze the loan documents before we go to market: the required limit and how it is calculated, mortgagee and loss payee wording, soft costs and delay in completion, and whether your lease-up schedule means you need permission to occupy before the job is finished.</p>
       </details>
       <details>
         <summary><span class="work__n">02</span><span>General contractors</span></summary>
@@ -662,7 +693,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="eyebrow">How it starts</p>
         <h2>Three steps to a Builder&rsquo;s Risk quote.</h2>
       </div>
-      <img src="../assets/sketch-documents.webp" alt="" loading="lazy" decoding="async" width="900" height="624">
+      <img src="../assets/sketch-documents.webp" alt="" loading="lazy" decoding="async" width="900" height="615">
     </div>
     <div class="steps">
       <div class="step" data-reveal>
@@ -672,7 +703,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="step" data-reveal>
         <div class="step__n"><span>Step</span><b>02</b></div>
-        <p class="step__t">We read your project documents.</p>
+        <p class="step__t">We analyze your project documents.</p>
         <p>Your loan documents, your lender&rsquo;s requirements, and your construction contracts, so what we take to market matches what the deal asks for.</p>
       </div>
       <div class="step" data-reveal>
@@ -702,7 +733,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="shell licensed">
     <div data-reveal>
       <p class="eyebrow">Licensed in 50 states and DC</p>
-      <h2>InFrame Insurance Services LLC is a national licensed insurance brokerage.</h2>
+      <h2>InFrame Insurance Services LLC is a nationally licensed insurance brokerage.</h2>
       <p class="lead" style="margin-top:1.25rem">NPN 22200284 · CA license 6019212 ·
         <a href="https://www.inframerisk.com/#licenses">See our licenses</a>
       </p>
@@ -1016,6 +1047,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener("DOMContentLoaded", apply);
   } else { apply(); }
   setTimeout(done, 3000);
+})();
+</script>
+<script>
+/* Clears the quote-form skeleton the moment Fillout's iframe lands, and
+   unconditionally after 12s, so a blocked embed never leaves grey bars. */
+(function () {
+  var box = document.querySelector(".fillout-embed");
+  if (!box) { return; }
+  function clear() {
+    var s = box.querySelector(".formskel");
+    if (s && s.parentNode) { s.parentNode.removeChild(s); }
+  }
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () {
+      if (box.querySelector("iframe")) { mo.disconnect(); clear(); }
+    });
+    mo.observe(box, { childList: true, subtree: true });
+  }
+  setTimeout(clear, 12000);
 })();
 </script>
 <script src="https://server.fillout.com/embed/v1/"></script>

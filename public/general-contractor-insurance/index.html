@@ -6,8 +6,15 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="theme-color" content="#1F1F1F">
 <title>Construction Insurance Broker for Contractors · InFrame</title>
-<meta name="description" content="Construction insurance broker for general contractors, subcontractors, and developers. We read your contracts and certificates against your policies.">
+<meta name="description" content="Construction insurance broker for general contractors, subcontractors, and developers. We analyze your contracts and certificates against your policies.">
 <link rel="preload" href="../assets/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The quote form is the page's conversion point and the slowest thing on it.
+     Warm both Fillout hosts here and start the embed script downloading during
+     head parse; it still executes in its old place at the end of the body, so
+     the embed's own order of operations is unchanged. -->
+<link rel="preconnect" href="https://server.fillout.com" crossorigin>
+<link rel="preconnect" href="https://forms.fillout.com" crossorigin>
+<link rel="preload" href="https://server.fillout.com/embed/v1/" as="script" crossorigin>
 <link rel="preload" href="../assets/hero-site-team.jpg" as="image" fetchpriority="high">
 <style>
 /* ============================================================
@@ -186,7 +193,17 @@ p{margin:0}
 @media (min-width:1000px){.formcard{max-width:420px;margin-left:auto}}
 .formcard__title{font-size:1.25rem;line-height:1.2;letter-spacing:var(--track-heading)}
 .formcard__note{margin-top:.375rem;font-size:var(--t-small);color:var(--text-secondary)}
-.fillout-embed{width:100%;min-height:300px;margin-top:.875rem}
+.fillout-embed{width:100%;min-height:300px;margin-top:.875rem;position:relative}
+/* Skeleton under the embed. The Fillout iframe is opaque, so it covers this
+   as soon as it paints; the script removes it either way. */
+.formskel{position:absolute;inset:0;display:grid;align-content:start;gap:.875rem;pointer-events:none}
+.formskel span{display:block;height:2.75rem;border-radius:var(--r-control);background:var(--beige-200)}
+.formskel span:first-child{height:1rem;width:45%;margin-bottom:.25rem}
+.formskel span:last-child{background:var(--beige-300);width:60%}
+@media (prefers-reduced-motion:no-preference){
+  .formskel span{animation:skel 1.4s var(--ease) infinite}
+  @keyframes skel{50%{opacity:.45}}
+}
 
 /* ---------- qualification strip ---------- */
 .handle{padding-block:clamp(2.5rem,5vw,3.5rem)}
@@ -274,6 +291,20 @@ p{margin:0}
 }
 .qcard__n{font-size:var(--t-small);color:var(--iron);font-variant-numeric:tabular-nums}
 .qcard p{margin-top:auto;font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+/* Headings run one or two lines, so flex alone leaves the body copy starting at
+   four different heights. Subgrid hands the number, the heading and the body
+   their own shared row, which lines all four cards up. Browsers without it keep
+   the flex layout above. */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:620px){
+    .qgrid{grid-template-rows:repeat(2,auto auto 1fr)}
+    .qcard{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+    .qcard p{margin-top:0}
+  }
+  @media (min-width:1040px){
+    .qgrid{grid-template-rows:auto auto 1fr}
+  }
+}
 
 /* ---------- what changes (dark) ---------- */
 .changes{display:grid;gap:0 clamp(2rem,4vw,3rem);grid-template-columns:1fr}
@@ -292,7 +323,7 @@ p{margin:0}
   align-items:center;margin-bottom:clamp(2.5rem,5vw,3.5rem);
 }
 @media (min-width:900px){.steps__head{grid-template-columns:1.1fr .9fr}}
-.steps__head img{width:100%;max-width:26rem;justify-self:end}
+.steps__head img{width:100%;height:auto;max-width:26rem;justify-self:end}
 .steps{display:grid;gap:1rem;grid-template-columns:1fr}
 @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
 .step{
@@ -469,7 +500,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero__head">
       <p class="eyebrow">Construction insurance and risk management</p>
       <h1>A construction insurance broker for how you actually build.</h1>
-      <p class="lead">InFrame is a specialist broker for general contractors, subcontractors, and developers. We read the contracts above you and the sub certificates below you against the policies behind them, so gaps surface before a claim or a held payment does.</p>
+      <p class="lead">InFrame is a specialist broker for general contractors, subcontractors, and developers. We analyze your subcontractors&rsquo; certificates and the policies behind them, and compare both to your owner contracts and subcontracts, so gaps surface before a claim or a held payment does.</p>
     </div>
 
     <div class="hero__form" id="request">
@@ -480,7 +511,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              data-fillout-id="fkqNiqeJmsus"
              data-fillout-embed-type="standard"
              data-fillout-inherit-parameters
-             data-fillout-dynamic-resize></div>
+             data-fillout-dynamic-resize><div class="formskel" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
       </div>
     </div>
 
@@ -525,7 +556,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="proof__head" data-reveal>
       <div>
         <p class="eyebrow">Client results</p>
-        <h2>What changes in the first weeks, not the first year.</h2>
+        <h2>Clients often see changes in the first few weeks, not at the end of the first year.</h2>
       </div>
       <p class="lead">Three contractors who moved their programs to InFrame. <a class="lead__link" href="https://www.inframerisk.com/case-studies" target="_blank" rel="noopener" data-cta="cta_click" data-cta-id="all_case_studies" data-cta-location="client_results">See all our case studies.</a></p>
     </div>
@@ -687,17 +718,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="eyebrow">How it starts</p>
         <h2>Three steps. No commitment until you&rsquo;ve seen the work.</h2>
       </div>
-      <img src="../assets/sketch-documents.webp" alt="" loading="lazy" decoding="async" width="900" height="624">
+      <img src="../assets/sketch-documents.webp" alt="" loading="lazy" decoding="async" width="900" height="615">
     </div>
     <div class="steps">
       <div class="step" data-reveal>
         <div class="step__n"><span>Step</span><b>01</b></div>
-        <p class="step__t">Send us your contracts, your subcontracts from one project, and your current policies.</p>
+        <p class="step__t">Send us contracts and subcontracts from one project, and your current policies.</p>
         <p>Whatever you have. We do not need it organized.</p>
       </div>
       <div class="step" data-reveal>
         <div class="step__n"><span>Step</span><b>02</b></div>
-        <p class="step__t">We read both, against each other.</p>
+        <p class="step__t">We analyze both, against each other.</p>
         <p>Line by line: what your contracts require and what your policies actually deliver.</p>
       </div>
       <div class="step" data-reveal>
@@ -727,7 +758,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="shell licensed">
     <div data-reveal>
       <p class="eyebrow">Licensed in 50 states and DC</p>
-      <h2>InFrame Insurance Services LLC is a national licensed insurance brokerage.</h2>
+      <h2>InFrame Insurance Services LLC is a nationally licensed insurance brokerage.</h2>
       <p class="lead" style="margin-top:1.25rem">NPN 22200284 · CA license 6019212 ·
         <a href="https://www.inframerisk.com/#licenses">See our licenses</a>
       </p>
@@ -1013,6 +1044,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 
+<script>
+/* Clears the quote-form skeleton the moment Fillout's iframe lands, and
+   unconditionally after 12s, so a blocked embed never leaves grey bars. */
+(function () {
+  var box = document.querySelector(".fillout-embed");
+  if (!box) { return; }
+  function clear() {
+    var s = box.querySelector(".formskel");
+    if (s && s.parentNode) { s.parentNode.removeChild(s); }
+  }
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () {
+      if (box.querySelector("iframe")) { mo.disconnect(); clear(); }
+    });
+    mo.observe(box, { childList: true, subtree: true });
+  }
+  setTimeout(clear, 12000);
+})();
+</script>
 <script src="https://server.fillout.com/embed/v1/"></script>
 </body>
 </html>
