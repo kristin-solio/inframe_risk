@@ -36,16 +36,18 @@ ad can override it if a campaign ever needs to.
 | Root Directory | *(leave blank)* |
 
 Nothing is built. Every page is one self-contained HTML file with its CSS
-inline. The only external request is Google Fonts.
+inline, and the typeface is self-hosted from `public/assets/`. Google
+Fonts is no longer used. The external requests are the Fillout embed and
+Tag Manager.
 
 ## What each URL serves
 
 | Path | Page |
 | --- | --- |
 | `/` | General contractor, so the root domain shows a real landing page |
-| `/contractor-insurance` | Subcontractor |
 | `/general-contractor-insurance` | General contractor |
-| `/counterparty-compliance` | Counterparty compliance |
+| `/subcontractor-insurance` | Subcontractor, with per-trade insertion on `?trade=` |
+| `/builders-risk` | Builder's Risk |
 | `/pages` | Index of the set, with the campaign notes |
 | `/thank-you` | Confirmation, qualified lead, fires the primary conversion |
 | `/thank-you-received` | Confirmation, below the revenue floor, fires the secondary conversion |
@@ -61,8 +63,27 @@ changing `../assets/` to `assets/`.** Editing one and not the other leaves
 the root domain, which is the address the client visits, showing stale
 copy.
 
-These match the paths in the Google Ads plan's Landing Page Map, so the
-final ad destinations do not change when the domain is attached.
+### Retired paths, now 404
+
+Four paths served a page until the Brand 2.0 promotion on 10 Dec and
+return 404 from then on. Verified against production.
+
+| Path | What happened |
+| --- | --- |
+| `/contractor-insurance` | Subcontractor page, moved to `/subcontractor-insurance` |
+| `/counterparty-compliance` | Retired outright. The campaign was cut and there is no replacement page |
+| `/broker` | Quality Score mockup, folded into `/general-contractor-insurance` |
+| `/trade` | Quality Score mockup, folded into `/subcontractor-insurance` |
+
+**The Google Ads plan's Landing Page Map still names the old paths.**
+Every campaign was paused when these pages went, so nothing broke, but
+the final URLs are wrong now. Check the destination of each ad group
+against the table above before switching any campaign back on.
+
+`/pages` and `/wireframe.html` are internal: the mockup index with the
+campaign notes, and the source review document. Both answer publicly on
+`go.inframerisk.com` to anyone holding the URL. They carry `noindex`, so
+search will not surface them, but they are not access-controlled.
 
 ## Promoting staging to production
 
@@ -105,11 +126,22 @@ the steps are the same with a different record name, and it must keep the
 
 ## Before production takes ad traffic
 
-1. Remove the `noindex, nofollow, noarchive, nosnippet` meta tag from each
-   page. It is there because the copy is unapproved, not as a strategy, and
-   the plan expects these pages to earn organic long-tail traffic.
-2. Clear the outstanding approval register items. Several claims are still
-   unapproved.
+Campaigns are paused as of 10 Dec. Three things to settle before they go
+back on.
+
+1. **Correct the final URLs.** See the retired paths above. This is the
+   one that breaks ads outright.
+2. **There is no Google Ads conversion tag on any page.** Both
+   confirmation pages load Tag Manager and nothing else, and how Fillout
+   signals a completed submission back to the page has never been
+   confirmed. Without that signal Smart Bidding optimises blind.
+3. **`noindex, nofollow, noarchive, nosnippet` is still on every page,
+   and staying there by decision.** Ads serve normally with it; organic
+   traffic does not accumulate. Revisit if these pages are meant to earn
+   long-tail search traffic.
+
+The copy approval register was cleared on 12 Nov. Nothing is waiting on
+sign-off.
 
 ## If the root shows the review document
 
@@ -126,3 +158,11 @@ set to `public`, which is the setting to fix.
 `public/` is the only copy. Edit the page in `public/<slug>/index.html`.
 Shared artwork lives once in `public/assets/` and every page reaches it as
 `../assets/`.
+
+The Fillout embed uses two hosts: the script comes from
+`server.fillout.com` and the iframe it injects from `embed.fillout.com`.
+Both are preconnected in each page's head, and the script is preloaded
+there while still executing at the end of the body. If the embed is ever
+swapped, confirm the iframe host rather than assuming it: the obvious
+guess, `forms.fillout.com`, is wrong and costs a handshake on the
+critical path.
